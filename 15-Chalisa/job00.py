@@ -1,6 +1,6 @@
-# ศภสิน กินเจd
+# ชาลิสา เฝ้ากลาง
 
-student_name = "ศุภสิน รื่นนุสาร"
+student_name = "ชาลิสา เฝ้ากลาง"
 print("=== โปรแกรมโดย:", student_name, "===")
 product_list = []
 i = 1
