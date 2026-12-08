@@ -3,14 +3,12 @@ from flask import Flask, render_template_string
 app = Flask(__name__)
 
 PAGE = """
-
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ webname }}</title>
+    <title>{{ web_name }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
@@ -24,159 +22,177 @@ PAGE = """
             scroll-behavior: smooth;
         }
         body {
-            font-family: 'Sarabun', Tahoma, sans-serif;
-            color: #2F3E46;
-            background-color: #F6F4EF;
-            line-height: 1.6;
+            font-family: "Sarabun", "Tahoma", sans-serif;
+            background-color: #FAF8F5;
+            color: #1F242D;
+            line-height: 1.7;
         }
+
+        /* เมนูด้านบน */
         nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background-color: #2F3E46;
-            padding: 1rem 2rem;
+            background-color: #111827;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+            padding: 1rem 2.5rem;
             position: sticky;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 2px 8px rgba(47, 62, 70, 0.12);
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.18);
         }
         nav .logo {
-            color: #F6F4EF;
-            font-size: 1.2rem;
-            font-weight: bold;
-            letter-spacing: 0.5px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #D4AF37;
+            letter-spacing: 0.8px;
         }
         nav a {
-            color: #E8ECE7;
+            color: #E5E7EB;
             text-decoration: none;
-            margin-left: 1.25rem;
-            transition: color 0.2s ease;
+            margin-left: 1.5rem;
+            font-weight: 600;
+            transition: color 0.25s ease;
         }
         nav a:hover {
-            color: #A3C1AD;
+            color: #E5C158;
         }
 
-        /* ส่วนหัวข้อใหญ่ */
+        /* ส่วนหัว */
         .hero {
-            background: linear-gradient(135deg, #E2E8DF 0%, #B7CBBF 100%);
-            color: #2F3E46;
-            padding: 96px 20px;
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #273449 100%);
+            color: #FAF8F5;
             text-align: center;
+            padding: 110px 20px;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.35);
         }
         .hero h1 {
-            font-size: 2.5rem;
-            margin-bottom: 12px;
-            color: #233138;
+            font-size: 2.6rem;
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
         }
         .hero p {
-            max-width: 680px;
+            color: #CBD5E1;
+            font-size: 1.15rem;
+            max-width: 640px;
             margin: 0 auto;
-            color: #3E5259;
         }
         .hero a {
             display: inline-block;
-            margin-top: 26px;
-            padding: 12px 30px;
-            background-color: #354F52;
-            color: #FFFFFF;
+            margin-top: 28px;
+            padding: 12px 34px;
+            background: linear-gradient(135deg, #D4AF37, #B89128);
+            color: #0F172A;
             text-decoration: none;
-            font-weight: bold;
             border-radius: 30px;
-            transition: background-color 0.2s ease, transform 0.2s ease;
+            font-weight: 700;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
         }
         .hero a:hover {
-            background-color: #52796F;
             transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(212, 175, 55, 0.42);
+            filter: brightness(1.06);
         }
 
         /* เนื้อหาแต่ละส่วน */
         section {
-            max-width: 960px;
+            max-width: 980px;
             margin: 0 auto;
-            padding: 60px 20px;
+            padding: 68px 20px;
         }
         section h2 {
-            margin-bottom: 28px;
-            color: #354F52;
             text-align: center;
-            font-size: 1.8rem;
+            font-size: 1.9rem;
+            margin-bottom: 32px;
+            color: #0F172A;
+            position: relative;
         }
-        section > p {
+        section h2::after {
+            content: "";
+            display: block;
+            width: 56px;
+            height: 3px;
+            background: linear-gradient(90deg, #D4AF37, #E5C158);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+        #about p,
+        #contact p {
             text-align: center;
-            color: #4A5D63;
-            max-width: 720px;
-            margin: 0 auto;
+            color: #4B5563;
+            font-size: 1.05rem;
         }
 
         /* การ์ด */
         .cards {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 20px;
+            gap: 24px;
         }
         .card {
             background-color: #FFFFFF;
-            padding: 24px;
-            border-radius: 12px;
-            border: 1px solid #E3E7E1;
-            box-shadow: 0 4px 12px rgba(47, 62, 70, 0.06);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            padding: 28px 24px;
+            border-radius: 14px;
+            border: 1px solid #EAE5DC;
+            border-top: 3px solid #D4AF37;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
         .card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(47, 62, 70, 0.1);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
         }
         .card h3 {
-            margin-bottom: 8px;
-            color: #354F52;
+            margin-bottom: 10px;
+            color: #1E293B;
+            font-size: 1.2rem;
         }
         .card p {
-            color: #52646A;
+            color: #4B5563;
         }
 
         /* ส่วนท้าย */
         footer {
-            background-color: #2F3E46;
-            color: #E8ECE7;
+            background-color: #111827;
+            color: #CBD5E1;
             text-align: center;
-            padding: 24px;
-            margin-top: 20px;
+            padding: 28px 20px;
+            border-top: 1px solid rgba(212, 175, 55, 0.25);
         }
     </style>
 </head>
-
 <body>
 
 <nav>
-    <span class="logo">{{webname}}</span>
+    <span class="logo">{{ web_name }}</span>
     <div>
         <a href="#home">หน้าแรก</a>
         <a href="#about">เกี่ยวกับเรา</a>
-        <a href="#service">บริการ</a>
+        <a href="#services">บริการ</a>
         <a href="#contact">ติดต่อเรา</a>
     </div>
 </nav>
 
 <div class="hero" id="home">
-    <h1>ยินดีต้อนรับสู่ {{ webname }}</h1>
+    <h1>ยินดีต้อนรับสู่ {{ web_name }}</h1>
     <p>{{ slogan }}</p>
-    <a href="#service">ดูบริการของเรา</a>
+    <a href="#services">ดูบริการของเรา</a>
 </div>
 
 <section id="about">
     <h2>เกี่ยวกับเรา</h2>
-    <p>{{ webname }} มุ่งมั่นให้บริการและสินค้าคุณภาพดีในราคาที่เป็นกันเอง พร้อมดูแลลูกค้าทุกท่านอย่างใส่ใจ</p>
+    <p>{{ about_text }}</p>
 </section>
 
-<section id="service">
+<section id="services">
     <h2>บริการของเรา</h2>
     <div class="cards">
-    
-        {% for s in courses %}
-        <div class="card">
-            <h3>{{ s.title }}</h3>
-            <p>{{ s.desc }}</p>
-        </div>
+        {% for c in courses %}
+            <div class="card">
+                <h3>{{ c.title }}</h3>
+                <p>{{ c.desc }}</p>
+            </div>
         {% endfor %}
     </div>
 </section>
@@ -187,29 +203,28 @@ PAGE = """
 </section>
 
 <footer>
-    <p>&copy; 2026 {{ webname }} สงวนสิทธิ์</p>
+    <p>&copy; 2026 {{ web_name }} Thanphisit 68219100027.</p>
 </footer>
 
 </body>
 </html>
+
 """
 
-@app.route('/')
+@app.route("/")
 def index():
     courses = [
-        {
-            "title": "Python เบื้องต้น",
-            "desc": "เรียนพื้นฐานไปด้วยกัน"
-        }
+        {"title": "Python เบื้องต้น", "desc": "ค้าขายไปด้วยกัน"},
+        {"title": "JavaScript เบื้องต้น", "desc": "ค้าขายไปด้วยกัน"},
+        {"title": "HTML & CSS เบื้องต้น", "desc": "ค้าขายไปด้วยกัน"},
     ]
     return render_template_string(
         PAGE,
-        webname="ห้องเรียนโค้ดดิ้ง",
-        slogan="เรียนรู้การสร้างเว็บไซต์ตั้งแต่ 0 ",
+        web_name="Bang KAS SHop",
+        slogan="ค้าขายจากศูนย์ไปด้วยกัน",
         courses=courses,
-        email="kittisak@gmail.com"
+        email="KASZAHA@GMAIL.COM"
     )
 
 if __name__ == "__main__":
     app.run(debug=True)
-        
