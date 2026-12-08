@@ -1,14 +1,16 @@
-from flask import Flask, render_template_strong 
+from flask import Flask, render_template_string
 
 app = Flask(__name__)
 
-PAGE = """"
+PAGE = """
+
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{web name}}</title>
+    <title>{{web_name}}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
@@ -146,7 +148,7 @@ PAGE = """"
 <body>
 
 <nav>
-    <span class="logo">{{web name}}</span>
+    <span class="logo">{{webname}}</span>
     <div>
         <a href="#home">หน้าแรก</a>
         <a href="#about">เกี่ยวกับเรา</a>
@@ -156,7 +158,7 @@ PAGE = """"
 </nav>
 
 <div class="hero" id="home">
-    <h1>ยินดีต้อนรับสู่{{web name}}</h1>
+    <h1>ยินดีต้อนรับสู่ {{webname}}</h1>
     <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Maiores officiis nostrum corrupti iste beatae nihil et distinctio facere deserunt ab sint non, facilis vero a eius numquam dicta ducimus sunt?</p>
     <a href="#service">ดูบริการของเรา</a>
 </div>
@@ -169,6 +171,8 @@ PAGE = """"
 <section id="service">
     <h2>บริการของเรา</h2>
     <div class="cards">
+    
+    {}
         <div class="card">
             <h3>ข้อความต้อนรับ</h3>
             <p class="lorem">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, voluptatum.</p>
@@ -189,20 +193,22 @@ PAGE = """"
 </html>
 """
 
-
 @app.route('/')
 def index():
     courses = [
-        {"title": "phython เบื้องต้น","desc": "เรียนพื้นฐานไปด้วยกัน"}
+        {
+            "title": "Python เบื้องต้น",
+            "desc": "เรียนพื้นฐานไปด้วยกัน"
+        }
     ]
-    return render_template_strong(
+    return render_template_string(
         PAGE,
-        web_name="ห้องเรียนโค้ดดิ้ง",
-        slogan="การเรียนรู้ภาษาโปรแกรมจากศูนย์",
+        webname="ห้องเรียนโค้ดดิ้ง",
+        slogan="เรียนรู้การสร้างเว็บไซต์ตั้งแต่ 0 ",
         courses=courses,
-        email="kittisak@gmail.com"
+        email="fokas060@gmail.com"
     )
-if_name_ == "_main_":
-      app.run(debug=True)
-      
-   
+
+if __name__ == "__main__":
+    app.run(debug=True)
+        
