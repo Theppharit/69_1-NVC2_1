@@ -167,14 +167,16 @@ PAGE = """
 @app.route("/")
 def home():
     courses = [
-        {"title": "Python เบื้องต้น", "desc": "เรียนพื้นฐานไปด้วยกัน"},
+        {"title": "Python เบื้องต้น", "desc": "เรียนรู้พื้นฐานการเขียนโปรแกรม Python ตั้งแต่เริ่มต้น"},
+        {"title": "Python ระดับกลาง", "desc": "ฝึกเขียนโปรแกรมด้วยเงื่อนไข ลูป และฟังก์ชัน"},
+        {"title": "HTML & CSS", "desc": "เรียนรู้การสร้างและตกแต่งเว็บไซต์ให้สวยงาม"}
     ]
     return render_template_string(
         PAGE,
-        wed_name="ห้องเรียนโค้ดดิ้ง",
+        wed_name="ห้องเรียนฉัน",
         slogan="เรียนรู้การเขียนโปรแกรมจากศูนย์",
         courses=courses,
-        email="theppharit@gmail.com",
+        email="song@gmail.com",
     )
 
 
