@@ -1,5 +1,4 @@
-from flask import Flask , raner_template_string
-
+from flask import Flask, render_template_string, abort
 app = Flask(__name__)
 
 PAGE = """
@@ -148,7 +147,7 @@ footer {
 </section>
 
 <footer>
-    <p>&copy; 2026 {{web_name}}. Supassara 68219100029 .</p>
+    <p>&copy; 2026 {{web_name}}. Supassara 68219100029.</p>
 </footer>
 
 
@@ -165,12 +164,12 @@ def index():
             "เรียนพื้นฐานไปด้วยกานนนน"}
     ]
     
-    return render_temlate_string(
-        PAGE,
-        web_name="ห้องเรียนโค้ดดิ้งงงง",
-        slogan="monchhichi",
-        courses= courses,
-        email="wijobsupatsara@gmail.com"
+    return render_template_string(
+                                    PAGE,
+            web_name="ห้องเรียนของ แต้งกิ้ววววว",
+            slogan="เรียนรู้การเขียนโปรเเกรมจากศูนย์ ",
+            courses=courses,
+            email="wijobsupatsara@gmail.com"
     )
     
 if __name__=="__main__":
