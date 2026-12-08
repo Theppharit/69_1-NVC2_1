@@ -155,11 +155,12 @@ PAGE = """
 </section>
 
 <footer>
-    <p>&copy; 2026 {{ web_name }} Thanphisit-27.</p>
+    <p>&copy; 2026 {{ web_name }} Thanphisit 68219100027.</p>
 </footer>
 
 </body>
 </html>
+
 """
 
 @app.route("/")
