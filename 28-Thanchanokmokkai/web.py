@@ -1,9 +1,8 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template_string
 
+app = Flask(__name__)
 
-app =Flask(__name__)
-
-page = """"""
+PAGE = """
 
 
 <!DOCTYPE html>
@@ -11,7 +10,7 @@ page = """"""
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{web_name}}</title>
+    <title>{{THANCHANOK}}</title>
 </head>
 
 <style>
@@ -128,7 +127,7 @@ footer {
 </nav>
 
 <div class="hero" id="home">
-    <h1>ยินดีต้อนรับเข้าสู่{{YHANCHANOK}}</h1>
+    <h1>ยินดีต้อนรับเข้าสู่{{THANCHANOK}}</h1>
     <p>{{Slogan}}</p>
     <a href="#services">ดูบริการ</a>
 </div>
@@ -160,19 +159,20 @@ footer {
 
 </html>
 
-"""""
-    @app.route('/')
-    def index():
+"""
+@app.route('/')
+def index():
         courses = [
            {"title": "Python เบื้องต้น", "desc":
              "เรียนรู้พื้นฐานไปด้วยกัน"},
         ]
         return render_template_string(
-        page, 
-        web_name="ห้องเรียนโค้ดดิ่ง",
+        PAGE, 
+        web_name="THANCHANOK",
         Slogan="เรียนรู้การเขียนโปรแกรมจากศูนย์",
         courses=courses,
-        email="thepphar@gmail.com"
+        email="THANCHANOK@gmail.com"
         )
-IF __name__ == '__main__':
+
+if __name__ == '__main__':
     app.run(debug=True)
