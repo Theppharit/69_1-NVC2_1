@@ -1,4 +1,8 @@
-PAGE = """"
+from flask import Flask, render_template_string
+
+app = Flask(__name__)
+
+PAGE = """
 
 
 <!DOCTYPE html>
@@ -6,7 +10,7 @@ PAGE = """"
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bangkas Shop</title>
+    <title>{{ webname }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
@@ -144,7 +148,7 @@ PAGE = """"
 <body>
 
 <nav>
-    <span class="logo">BNAG KAS</span>
+    <span class="logo">{{webname}}</span>
     <div>
         <a href="#home">หน้าแรก</a>
         <a href="#about">เกี่ยวกับเรา</a>
@@ -154,35 +158,58 @@ PAGE = """"
 </nav>
 
 <div class="hero" id="home">
-    <h1>ยินดีต้อนรับสู่ Bangkas Shop</h1>
-    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Maiores officiis nostrum corrupti iste beatae nihil et distinctio facere deserunt ab sint non, facilis vero a eius numquam dicta ducimus sunt?</p>
+    <h1>ยินดีต้อนรับสู่ {{ webname }}</h1>
+    <p>{{ slogan }}</p>
     <a href="#service">ดูบริการของเรา</a>
 </div>
 
 <section id="about">
     <h2>เกี่ยวกับเรา</h2>
-    <p>Bangkas Shop มุ่งมั่นให้บริการและสินค้าคุณภาพดีในราคาที่เป็นกันเอง พร้อมดูแลลูกค้าทุกท่านอย่างใส่ใจ</p>
+    <p>{{ webname }} มุ่งมั่นให้บริการและสินค้าคุณภาพดีในราคาที่เป็นกันเอง พร้อมดูแลลูกค้าทุกท่านอย่างใส่ใจ</p>
 </section>
 
 <section id="service">
     <h2>บริการของเรา</h2>
     <div class="cards">
+    
+        {% for s in courses %}
         <div class="card">
-            <h3>ข้อความต้อนรับ</h3>
-            <p class="lorem">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, voluptatum.</p>
+            <h3>{{ s.title }}</h3>
+            <p>{{ s.desc }}</p>
         </div>
+        {% endfor %}
     </div>
 </section>
 
 <section id="contact">
     <h2>ติดต่อเรา</h2>
-    <p>อีเมล</p>
+    <p>อีเมล: {{ email }}</p>
 </section>
 
 <footer>
-    <p>&copy; 2026 Bangkas Shop สงวนสิทธิ์</p>
+    <p>&copy; 2026 {{ webname }} สงวนสิทธิ์</p>
 </footer>
 
 </body>
 </html>
 """
+
+@app.route('/')
+def index():
+    courses = [
+        {
+            "title": "Python เบื้องต้น",
+            "desc": "เรียนพื้นฐานไปด้วยกัน"
+        }
+    ]
+    return render_template_string(
+        PAGE,
+        webname="ห้องเรียนโค้ดดิ้ง",
+        slogan="เรียนรู้การสร้างเว็บไซต์ตั้งแต่ 0 ",
+        courses=courses,
+        email="kittisak@gmail.com"
+    )
+
+if __name__ == "__main__":
+    app.run(debug=True)
+        
