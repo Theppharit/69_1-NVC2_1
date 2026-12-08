@@ -1,11 +1,16 @@
+from flask import Flask, render_template_string
+
+app = Flask(__name__)
+
+PAGE = """
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>บ้านแสนสุข</title>
+    <title>{{web_name}}</title>
 </head>
-
 
 <style>
 
@@ -18,8 +23,8 @@ html {
     scroll-behavior: smooth;
 }
 body {
-    font-family: "saraban", "Tahoma", sans-serif;
-    color:#333;
+    font-family: "Saraban", "Tahoma", sans-serif;
+    color: #333;
     line-height: 1.6;
 }
 
@@ -28,30 +33,30 @@ nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #f8f8f8;
+    background-color: #333333;
     padding: 1rem 2rem;
     position: sticky;
     top: 0;
     z-index: 1000;
 }
 nav .logo {
-    color: #338cc0;
+    color: #fff;
     font-size: 1.2rem;
     font-weight: bold;
 }
 nav a {
-    color: #a652eb;
+    color: #d5d5d5;
     text-decoration: none;
     margin-left: 1rem;
 }
 nav a:hover {
-    color: #aad482;
+    color: #ffd580;
 }
 
 /* ส่วนหัวข้อใหญ่ */
 .hero {
-    background: linear-gradient(135deg, #e6e47c, #c77ace);
-    color: #0066ff;
+    background: linear-gradient(135deg, #237f3a, #641294);
+    color: #fff;
     padding: 100px 20px;
     text-align: center;
 }
@@ -63,8 +68,8 @@ nav a:hover {
     display: inline-block;
     margin-top: 24px;
     padding: 12px 28px;
-    background-color: #5428ce;
-    color: #0f0f0f;
+    background-color: #fff;
+    color: #115277;
     text-decoration: none;
     font-weight: bold;
     border-radius: 30px;
@@ -79,39 +84,40 @@ section {
 section h2 {
     text-align: center;
     margin-bottom: 30px;
-    color: #0065fd;
+    color: #115277;
 }
 
 /* การ์ด */
 .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, lfr));
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 20px;
 }
 .card {
-    background-color: #86e78b;
+    background-color: #d2bdbd;
     padding: 24px;
     border-radius: 12px;
-    box-shadow: 0 4px 6px rgba(rgb(28, 202, 150), green, rgb(61, 61, 219), alpha);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 .card h3 {
     margin-bottom: 8px;
-    color: #456596;
+    color: #5f7785;
 }
 
 /* ส่วนท้าย */
 footer {
-    background-color: #5428ce;
-    color: #0066ff;
+    background-color: #814e4e;
+    color: #fff;
     text-align: center;
     padding: 24px;
 }
+
 </style>
 
 <body>
     
 <nav>
-    <span class="logo">บ้านแสนสุข</span>
+    <span class="logo">{{web_name}}</span>
     <div class="">
         <a href="#home">หน้าแรก</a>
         <a href="#about">เกี่ยวกับเรา</a>
@@ -121,30 +127,53 @@ footer {
 </nav>
 
 <div class="hero" id="home">
-    <h1>ยินดีต้อนรับสู่บ้านแสนสุข</h1>
-    <p>Lorem ipsum, dolor sit amet consectetur adipisicin</p>
+    <h1>ยินดีต้อนรับสู่{{web_name}}</h1>
+    <p>{{slogan}}</p>
     <a href="#services">ดูบริการของเรา</a>
 </div>
 
 <section id="services">
     <h2>บริการของเรา</h2>
     <div class="cards">
+    
+    {% for c in courses %}
         <div class="card">
-            <h3>ข้อความต้อนรับ</h3>
-            <p class="">Lorem, ipsum dolor sit amet consectetur</p>
+            <h3>{{c.title}}</h3>
+            <p class="">{{c.desc}}</p>
         </div>
+    {% endfor %}    
+        
     </div>
 </section>
 
 <section id="contact">
     <h2>ติดต่อเรา</h2>
-    <p>อีเมล</p>
+    <p>อีเมล: {{email}}</p>
 </section>
 
 <footer>
-    <p>&copy; 2026 บ้านแสนสุข. สงวนลิขสิทธิ์.</p>
+    <p>&copy; 2026 pyรุ่งหิรัณย์ บุญเรือง 11 สงวนลิขสิทธิ์.</p>
 </footer>
 
 </body>
-
 </html>
+
+"""
+
+@app.route("/")
+def index():
+    courses = [
+        {"title": "Phython เบื้องต้น","desc": "เรียนพื้นฐานไปด้วยกัน"},
+        {"title": "Phython วิธีใช่งาน","desc": "สอนใช่งาน"},
+        {"title": "Phython เรียนรู้","desc": "ค้นคว้าสูตร"},
+    ]
+    return render_template_string(
+        PAGE,
+        web_name="NIGORO",
+        slogan="เรียนรู้การเขียนโปรแกรมจากศูนย์",
+        courses=courses,
+        email="ring75473@gmail.com"
+    )
+    
+if __name__ == "__main__":
+    app.run(debug=True)

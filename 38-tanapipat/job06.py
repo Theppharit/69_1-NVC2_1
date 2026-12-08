@@ -1,17 +1,23 @@
+from flask import Flask, render_template_string
+
+app = Flask(__name__)
+
+PAGE = """
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>rorow</title>
+    <title>{{web_name}}</title>
 </head>
 
 <style>
 
 * {
-  margin: 0;
+    margin: 0;
     padding: 0;
-box-sizing: border-box;
+    box-sizing: border-box;
 }
 html {
     scroll-behavior: smooth;
@@ -21,34 +27,35 @@ body {
     color: #333;
     line-height: 1.6;
 }
+
 /* เมนูด้านบน */
 nav {
-display: flex;
-justify-content: space-between;
-align-items: center;
-background-color: #00a2ff;
-padding: 1rem 2rem;
-position: sticky;
-top: 0;
-z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #333333;
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 nav .logo {
-    color: #050505;
+    color: #fff;
     font-size: 1.2rem;
     font-weight: bold;
 }
 nav a {
-    color: #fff0f0;
+    color: #d5d5d5;
     text-decoration: none;
     margin-left: 1rem;
-
 }
 nav a:hover {
     color: #ffd580;
 }
-/* ส่วนห้วข้อใหญ่ */
+
+/* ส่วนหัวข้อใหญ่ */
 .hero {
-    background: linear-gradient(135deg, #00c3ff, #0026ff);
+    background: linear-gradient(135deg, #237f3a, #641294);
     color: #fff;
     padding: 100px 20px;
     text-align: center;
@@ -62,54 +69,55 @@ nav a:hover {
     margin-top: 24px;
     padding: 12px 28px;
     background-color: #fff;
-    color: #a200ff;
+    color: #115277;
     text-decoration: none;
     font-weight: bold;
     border-radius: 30px;
-
 }
+
 /* เนื้อหาแต่ละส่วน */
 section {
     max-width: 960px;
     margin: 0 auto;
-padding: 60px 20px;
-
+    padding: 60px 20px;
 }
 section h2 {
     text-align: center;
     margin-bottom: 30px;
-color: #0026ff;
+    color: #115277;
 }
+
 /* การ์ด */
 .cards {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 20px;
-    
 }
-.cards {
-    background-color: #d8d8d8;
+.card {
+    background-color: #d2bdbd;
     padding: 24px;
     border-radius: 12px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
-.cards h3 {
-    margin-bottom: 8xp;
-    color: #00a2ff;
+.card h3 {
+    margin-bottom: 8px;
+    color: #5f7785;
 }
+
 /* ส่วนท้าย */
 footer {
-    background-color: #00a2ff;
+    background-color: #814e4e;
     color: #fff;
     text-align: center;
     padding: 24px;
 }
+
 </style>
 
 <body>
     
 <nav>
-    <span class="logo"></span>
+    <span class="logo">{{web_name}}</span>
     <div class="">
         <a href="#home">หน้าแรก</a>
         <a href="#about">เกี่ยวกับเรา</a>
@@ -119,29 +127,53 @@ footer {
 </nav>
 
 <div class="hero" id="home">
-    <h1>ยินดีต้อนรับสู่มอนิ่ง</h1>
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Alias unde, dolorum explicabo, eius vel voluptas ad sit qui amet dignissimos repellat cum corrupti eligendi! Facilis sapiente ducimus natus aliquid non.</p>
+    <h1>ยินดีต้อนรับสู่{{web_name}}</h1>
+    <p>{{slogan}}</p>
     <a href="#services">ดูบริการของเรา</a>
 </div>
 
 <section id="services">
     <h2>บริการของเรา</h2>
     <div class="cards">
+    
+    {% for c in courses %}
         <div class="card">
-            <h3>ข้อความต้อนรับ</h3>
-            <p class="">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Maxime obcaecati in saepe officiis veritatis earum, sint, eius laborum aliquam soluta debitis optio minus. Sit dolorem, nobis illo quibusdam minus placeat!</p>
+            <h3>{{c.title}}</h3>
+            <p class="">{{c.desc}}</p>
         </div>
+    {% endfor %}    
+        
     </div>
 </section>
 
 <section id="contact">
     <h2>ติดต่อเรา</h2>
-    <p>อีเมล</p>
+    <p>อีเมล: {{email}}</p>
 </section>
 
 <footer>
-    <p>&copy; 2026 มอนิ่ง. สงวนลิขสิทธิ์.</p>
+    <p>&copy; 2026 {ธนาพิพัฒน์ วังกชา }} tanapipat038.</p>
 </footer>
 
 </body>
 </html>
+
+"""
+
+@app.route("/")
+def index():
+    courses = [
+        {"title": "Phython เบื้องต้น","desc": "เรียนพื้นฐานไปด้วยกัน"},
+        {"title": "Phython game","desc": "rov mlbb"},
+           {"title": "Phython เพลง","desc": "MYmoon"}
+    ]
+    return render_template_string(
+        PAGE,
+        web_name="ห้องเรียนgame",
+        slogan="เรียนรู้การเขียนโปรแกรมจากศูนย์",
+        courses=courses,
+        email="sukanyatanapipat@gmail.com"
+    )
+    
+if __name__ == "__main__":
+    app.run(debug=True)
