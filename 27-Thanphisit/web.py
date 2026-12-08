@@ -1,9 +1,15 @@
+from flask import Flask, render_template_string
+
+app = Flask(__name__)
+
+PAGE = """
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Film shop</title>
+    <title>{{ web_name }}</title>
 </head>
 
 <style> 
@@ -48,7 +54,7 @@ nav a:hover {
 
 /* ส่วนหัว */
 .hero {
-    background: linear-gradient(135deg, #3d0af5, #0cd3d3);
+    background: linear-gradient(135deg, #3d0af5, #00fad0);
     color: #fff;
     text-align: center;
     padding: 100px 20px;
@@ -109,7 +115,7 @@ footer {
 <body>
     
 ื<nav>
-    <span class="logo">Film shop</span>
+    <span class="logo">{{ web_name }}</span>
     <div class="">
         <a href="#home">หน้าแรก</a>
         <a href="#about">เกี่ยวกับเรา</a>
@@ -119,29 +125,51 @@ footer {
 </nav>
 
 <div class="hero" id="home">
-    <h1>ยินดีต้อนรับสู่Film shop</h1>
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Porro sit neque libero error fuga necessitatibus ut ducimus veritatis aliquam omnis totam, praesentium aperiam, exercitationem in repellendus perspiciatis. Tempora, perferendis vel!</p>
+    <h1>ยินดีต้อนรับสู่{{ web_name }}</h1>
+    <p>{{ slogan }}</p>
     <a href="#services">ดูบริการของเรา</a>
 </div>
 
 <section id="services">
     <h2>บริการของเรา</h2>
     <div class="cards">
+
+    {% for c in courses %}
         <div class="card">
-            <h3>ข้อความยินดีต้อนรับ</h3>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Porro sit neque libero error fuga necessitatibus ut ducimus veritatis aliquam omnis totam, praesentium aperiam, exercitationem in repellendus perspiciatis. Tempora, perferendis vel!</p>
+            <h3>{{c.title}}</h3>
+            <p class="">{{c.desc}}</p>
         </div>
+    {% endfor %}
+
     </div>
 </section>
 
 <section id="contact">
     <h2>ติดต่อเรา</h2>
-    <p>อีเมล</p>
+    <p>อีเมล: {{ email }}</p>
 </section>
 
 <footer>
-    <p>&copy; 2023 Film shop. All rights reserved.</p>
+    <p>&copy; 2023 {{ web_name }} All rights reserved.</p>
 </footer>
 
 </body>
 </html>
+
+"""
+
+@app.route("/")
+def index():
+    courses = [
+        {"title": "Python" "เบื่องต้น" , "desc": "ค่าขายไปด้วยกัน"}
+    ]
+    return render_template_string(
+            PAGE,
+            web_name="Film Shop",
+            slogan="ค่าขายจากศูนย์ไปด้วยกัน",
+            courses=courses,
+            email="theppharit@gmail.com"
+        )
+
+if __name__ == "__main__":
+    app.run(debug=True)
