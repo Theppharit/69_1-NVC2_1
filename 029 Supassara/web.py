@@ -1,9 +1,15 @@
+from flask import Flask, render_template_string
+
+app = Flask(__name__)
+
+PAGE = """
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Twinkle Twinkle</title>
+    <title>{{web_name}}</title>
 </head>
 
 <style>
@@ -111,7 +117,7 @@ footer {
 <body>
     
 <nev>
-    <span class="logo">Twinkle Twinkle</span>
+    <span class="logo">{{web_name}}</span>
     <div class="">
         <a href="#home">หน้าแรก</a>
         <a href="#about">เกี่ยวกับเรา</a>
@@ -121,7 +127,7 @@ footer {
 </nev>
 
 <div class="hero" id="home">
-    <h1>ยินดีต้อนรับสู่ Twinkle Twinkle</h1>
+    <h1>ยินดีต้อนรับสู่ {{web_name}}</h1>
     <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Nihil dolorem minus quidem. Sint minus a doloribus, veniam ut ducimus quia architecto dolorem, aliquam porro id qui necessitatibus. Quos, modi recusandae?</p>
     <a href="#services">ดูบริการของเรา</a>
 </div>
@@ -129,10 +135,14 @@ footer {
 <section id="services">
     <h2>บริการของเรา</h2>
     <div class="cards">
+    {% for c.title in courses %}
+    
         <div class="card">
-            <h3>ข้อความต้อนรับ</h3>
+            <h3>{{ c.title }}</h3>
             <p class="">lorem ipsum dolor sit amet consectetur adipisicing elit. Nihil dolorem minus quidem. Sint minus a doloribus, veniam ut ducimus quia architecto dolorem, aliquam porro id qui necessitatibus. Quos, modi recusandae?</p>
         </div>
+    {% endfor%}
+        
     </div>
 </section>
 
@@ -147,3 +157,21 @@ footer {
 
 </body>
 </html>
+
+"""
+
+@app.route('/')
+def home():
+    course = [
+        {"title": "Phython เบื้องต้น","desc":
+            "เรียนพื้นฐานไปด้วยกัน"}
+    ]
+    return render_template_string(
+        PAGE,
+        web_name="ห้องเรียนโค้ดดิ้ง",
+        slogan="เรียนรู้การเขียนโปรแกรมจากศูนย์"
+        course=courses,
+        email="wijobsupatsara@gmail.com"
+    )
+    if __name__ == '__main__':
+        app.run(debug=True)
