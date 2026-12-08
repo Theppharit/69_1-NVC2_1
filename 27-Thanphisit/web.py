@@ -126,23 +126,27 @@ footer {
 
 <div class="hero" id="home">
     <h1>ยินดีต้อนรับสู่{{ web_name }}</h1>
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Porro sit neque libero error fuga necessitatibus ut ducimus veritatis aliquam omnis totam, praesentium aperiam, exercitationem in repellendus perspiciatis. Tempora, perferendis vel!</p>
+    <p>{{ slogan }}</p>
     <a href="#services">ดูบริการของเรา</a>
 </div>
 
 <section id="services">
     <h2>บริการของเรา</h2>
     <div class="cards">
+
+    {%% for c in courses %%}
         <div class="card">
-            <h3>ข้อความยินดีต้อนรับ</h3>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Porro sit neque libero error fuga necessitatibus ut ducimus veritatis aliquam omnis totam, praesentium aperiam, exercitationem in repellendus perspiciatis. Tempora, perferendis vel!</p>
+            <h3>{{c.title}}</h3>
+            <p class="">{{c.desc}}</p>
         </div>
+    {%% endfor %%}
+
     </div>
 </section>
 
 <section id="contact">
     <h2>ติดต่อเรา</h2>
-    <p>อีเมล</p>
+    <p>อีเมล: {{ email }}</p>
 </section>
 
 <footer>
@@ -156,7 +160,7 @@ footer {
 
 @app.route("/")
 def index():
-    course = [
+    courses = [
         {"title": "Python" "เบื่องต้น" , "desc": "ค่าขายไปด้วยกัน"}
     ]
     return render_template_string(
