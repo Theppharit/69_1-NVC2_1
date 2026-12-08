@@ -1,9 +1,15 @@
+form fiak import Flask, render_template_string 
+
+app = Flask(__name__)
+
+PAGE = """
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>เปิดโลก</title>
+    <title>{{web_name}}</title>
 </head>
 
 <style>
@@ -112,7 +118,7 @@ footer {
 </body>
 
 <nav>
-    <span class="logo"></span>
+    <span class="logo">{{web_name}}</span>
     <div class="">
          <a href="home">หน้าแรก</a>
          <a href="about">เกี่ยวกับเรา</a></a>
@@ -121,24 +127,30 @@ footer {
     </div>
 </nav>
 <div class="hero" id="home">
-    <h1>ยินดีต้อนรับสู่เปิดโลก</h1>
-    <p>Loem ipsum, dolor sit amet consectetur adipisicin</p>
+    <h1>ยินดีต้อนรับสู่{{web_name}}</h1>
+    <p>Loem ipsum, dolor sit amet consectetur adipisicing elit. 
+    Laudantium quas eos accusamus facere, aspernatur, voluptates, eveniet doloribus nobis eaque dicta.</p>
+    
     <a href="#services">ดูบริการของเรา</a>
 </div>
-
 <section id="services">
     <h2>บริการของเรา</h2>
     <div class="cards ">
         <div class="card">
             <h3>ข้อความต้อนรับ</h3>
-            <p class="">Lorem, ipsum dolor sit amet consectetur</p>  
+            <p class="">Lorem, ipsum dolor sit amet consectetur   adipisicing elit. Odit dolor inventore ullam provident
+                        ipsum velit amet doloribus consectetur ut quibsdam
+                        corruupti recusandae deleniti omnis, evenite iste eaque
+                        exercitationem? Est, aspernatur.</p>
+          
         </div>
      </div>
 </section>
 
+
 <section id="contact">
     <h2>ติดต่อเรา</h2>
-    <p>อีเมล</p>
+    <p>อีเมล: {{email}}</p>
 </section>
 
 <footer>
@@ -146,4 +158,23 @@ footer {
 </footer>
 
 </body>
-</html>
+
+</html> 
+"""
+
+@app.route("/")
+def index():
+    courses = [
+        {"name": "Python เบื้องต้น","desc": "เรียนพื้นฐานไปด้วยกัน" }
+    ]
+    return render_template_string(
+        PAGE,
+        web_name="ปิยฉัตร ",
+        slogan="เรียนรู้การเขียนโปรแกรมจากศูนย์",
+        courses=courses,
+        email="theppharit@gmail.com"
+ )
+
+
+if __name__ == "__main__":
+    app.run(debug=True)
