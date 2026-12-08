@@ -135,11 +135,10 @@ footer {
 <section id="services">
     <h2>บริการของเรา</h2>
     <div class="cards">
-    {% for c.title in courses %}
-    
+    {% for c in courses %}
         <div class="card">
             <h3>{{ c.title }}</h3>
-            <p class="">lorem ipsum dolor sit amet consectetur adipisicing elit. Nihil dolorem minus quidem. Sint minus a doloribus, veniam ut ducimus quia architecto dolorem, aliquam porro id qui necessitatibus. Quos, modi recusandae?</p>
+            <p class="">{{ c.desc }}</p>
         </div>
     {% endfor%}
         
@@ -162,7 +161,7 @@ footer {
 
 @app.route('/')
 def home():
-    course = [
+    courses = [
         {"title": "Phython เบื้องต้น","desc":
             "เรียนพื้นฐานไปด้วยกัน"}
     ]
