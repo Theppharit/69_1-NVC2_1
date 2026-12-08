@@ -1,9 +1,17 @@
+from flask import Flask, render_template, request
+
+
+app =Flask(__name__)
+
+page = """"""
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>{{web_name}}</title>
 </head>
 
 <style>
@@ -48,7 +56,7 @@ nav a:hover {
     color: #000000;
 }
 /*ส่วนหัวข้อใหญ่*/
-.hero {
+hero {
     background: linear-gradient(135deg, #dd90f5, #ffffff);
     color: #da73af;
     padding: 100px 20px;
@@ -110,7 +118,7 @@ footer {
     
 
 <nav>
-        <span class="Logo">มอนิ่ง</span>
+        <span class="Logo">{{web_name}}</span>
         <div class="nav-links">
             <a href="#home">home</a>หน้าแรก
             <a href="#about">about</a>เกี่ยวกับเรา
@@ -120,28 +128,51 @@ footer {
 </nav>
 
 <div class="hero" id="home">
-    <h1>ยินดีต้อนรับเข้าสู่มอนิ่ง</h1>
-    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+    <h1>ยินดีต้อนรับเข้าสู่{{YHANCHANOK}}</h1>
+    <p>{{Slogan}}</p>
     <a href="#services">ดูบริการ</a>
 </div>
 
 <section id="services">
     <h2>บริการของเรา</h2>
     <div class="cards">
-        <div class="card">
-            <h3>ข้อความต้อนรับ</h3>
-            <p class="">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quaerat dolorum deserunt provident fuga nobis, magnam exercitationem necessitatibus dolores atque saepe. A quo temporibus adipisci expedita omnis explicabo, repellat eveniet molestiae.</p>
 
+
+
+{% for  s in courses %}
+        <div class="card">
+            <h3>{{s.title}}</h3>
+            <p class="">{{s.desc}}</p>
         </div>
+{% endfor %}
     </div>
 </section>
+
+
 <section id="contact">
     <h2>ติดต่อเรา</h2>
-    <p>อีเมล</p>
+    <p>อีเมล: {{THANCHANOK@GMAIL.COM}}</p>
 </section>
 
 <footer>
-    <p>&copy;2026 มอนิ่ง.สงวนสิทธิ์ </p>
+    <p>&copy;2026 {{THANCHANOK}}.สงวนสิทธิ์ </p>
 </footer>
 
 </html>
+
+"""""
+    @app.route('/')
+    def index():
+        courses = [
+           {"title": "Python เบื้องต้น", "desc":
+             "เรียนรู้พื้นฐานไปด้วยกัน"},
+        ]
+        return render_template_string(
+        page, 
+        web_name="ห้องเรียนโค้ดดิ่ง",
+        Slogan="เรียนรู้การเขียนโปรแกรมจากศูนย์",
+        courses=courses,
+        email="thepphar@gmail.com"
+        )
+IF __name__ == '__main__':
+    app.run(debug=True)
