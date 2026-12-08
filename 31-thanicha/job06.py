@@ -1,9 +1,14 @@
+from flask import Flask, render_template_string
+app = Flask(__name__)
+
+PAGE = """
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>บ้านแมว</title>
+    <title>{{ web_name }}</title>
 </head>
 <style>
 
@@ -115,7 +120,7 @@ footer{
 
 
     <nav>
-        <span class="logo"> </span>
+        <span class="logo"> {{ web_name }}</span>
         <div class="">
             <a href="#home">หน้าแรก</a>
             <a href="#about">เกี่ยวกับเรา</a>
@@ -125,32 +130,53 @@ footer{
     </nav>
 
     <div class="hero" id="home">
-        <h1>ยินดีต้อนรับสู่บ้านแมว</h1>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Recusandae vel provident facere molestiae facilis, optio deleniti ex doloribus dignissimos dolorem, iusto architecto aspernatur veritatis quia perspiciatis totam aut repellendus consequatur?</p>
+        <h1>ยินดีต้อนรับสู่{{ web_name }}</h1>
+        <p>{{slogan}}</p>
         <a href="#services">ดูบริการของเรา</a>
     </div>
 
 <section id="services">
     <h2>บริการของเรา</h2>
     <div class="cards">
+
+    {% for course in courses %}
         <div class="card">
-            <h3>ข้อความต้อนรับ</h3>
-            <p class="">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quod explicabo fugit voluptatibus nemo maxime totam voluptatem odio, tenetur facilis ex voluptatum, inventore ad libero ullam obcaecati laboriosam suscipit labore recusandae!</p>
+            <h3>{{course.title}}</h3>
+            <p class="">{{course.desc}}</p>
         </div>
+        {% endfor %}
     </div>
 </section>
 
 <section id="contact">
     <h2>ติดต่อเรา</h2>
-    <p>อีเมล</p>
+    <p>อีเมล: {{email}}</p>
 </section>
 
 <footer>
-    <p>&copy; 2026 บ้านแมว.สงวนสิขสิทธิ์.</p>
+    <p>&copy; 2026 {{web_name}}thanicha68219100031.</p>
 </footer>
-
-
 
 </body>
 
-</html>
+</html> 
+"""
+
+@app.route("/")
+def index():
+    courses = [
+
+        {"title": "Phython เบื้องต้น","desc": "เรียนพื้นฐานไปด้วยกัน"},
+        {"title": "PHP เบื้องต้น","desc": "เรียนพื้นฐานไปด้วยกัน"},
+        {"title": "Java Script เบื้องต้น","desc": "เรียนพื้นฐานไปด้วยกัน"},
+    ]
+    return render_template_string(
+PAGE,
+ web_name="thanicha",
+ slogan="เรียนรู้การเขียนโปรแกรมจากศูนย์",
+courses=courses,
+email="thanicha714@gmail.com"
+    )
+
+if __name__ == "__main__":
+    app.run(debug=True)
