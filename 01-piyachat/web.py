@@ -1,4 +1,4 @@
-from flask import Flask, render_template_string
+form fiak import Flask, render_template_string 
 
 app = Flask(__name__)
 
@@ -10,7 +10,9 @@ PAGE = """
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{web_name}}</title>
-    <style>
+</head>
+
+<style>
 
 * {
     margin: 0;
@@ -20,60 +22,60 @@ PAGE = """
 html {
     scroll-behavior: smooth;
 }
-body {
-    font-family: "Sarabun", "Tahoma", sans-serif;
-    color: #333;
+boby {
+    font-family: "saraban", "Tahoma", sans-serif;
+    color: #d4315a;
     line-height: 1.6;
 }
 
-/* เมนูด้านบน */
-nav {
+/*เมนูด้านบน*/
+ืnav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #333333;
+    background-color: #d88ad2
     padding: 1rem 2rem;
     position: sticky;
     top: 0;
     z-index: 1000;
 }
 nav .logo {
-    color: #fff;
+    color: #be59dd;
     font-size: 1.2rem;
     font-weight: bold;
 }
 nav a {
-    color: #d5d5d5;
+    color: #d45cce79;
     text-decoration: none;
     margin-left: 1rem;
 }
 nav a:hover {
-    color: #ffd580;
+    color: #007bff;
 }
 
-/* ส่วนหัวข้อใหญ่ */
+/*ส่วนหัวข้อใหญ่ */
 .hero {
-    background: linear-gradient(135deg, #237f3a, #641294);
+    background: linear-gradient(135deg, #d140b2 0%, #3796b3 100%);
     color: #fff;
     padding: 100px 20px;
     text-align: center;
 }
 .hero h1 {
     font-size: 2.5rem;
-    margin-bottom: 10px;
+    margin-bottom: 1rem;
 }
 .hero a {
-    display: inline-block;
+    display: block;
     margin-top: 24px;
     padding: 12px 28px;
-    background-color: #fff;
-    color: #115277;
+    background-color: #9ac7d8;
+    color: #6a11cb;
     text-decoration: none;
     font-weight: bold;
     border-radius: 30px;
 }
 
-/* เนื้อหาแต่ละส่วน */
+/*เนื้อหาเเต่ละส่วน */
 section {
     max-width: 960px;
     margin: 0 auto;
@@ -82,9 +84,9 @@ section {
 section h2 {
     text-align: center;
     margin-bottom: 30px;
-    color: #115277;
+    color: #60c8cf;
 }
-
+  
 /* การ์ด */
 .cards {
     display: grid;
@@ -92,63 +94,59 @@ section h2 {
     gap: 20px;
 }
 .card {
-    background-color: #d2bdbd;
+    background-color: #dba2e2;
     padding: 24px;
     border-radius: 12px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 .card h3 {
     margin-bottom: 8px;
-    color: #5f7785;
+    color: #6da4c9;
 }
 
-/* ส่วนท้าย */
+/*ส่วนท้าย */
 footer {
-    background-color: #814e4e;
-    color: #fff;
+    background-color: #d140b2;
+    color: #cba3f1d7;
     text-align: center;
-    padding: 24px;
+    padding: 24px 0;
 }
 
 </style>
-</head>
-
 <body>
     
+</body>
+
 <nav>
     <span class="logo">{{web_name}}</span>
     <div class="">
-        <a href="#home">หน้าแรก</a>
-        <a href="#about">เกี่ยวกับเรา</a>
-        <a href="#services">บริการ</a>
-        <a href="#contact">ติดต่อเรา</a>
+         <a href="home">หน้าแรก</a>
+         <a href="about">เกี่ยวกับเรา</a></a>
+         <a href="services">บริการ</a></a>
+         <a href="contact">ติดต่อเรา</a></a>
     </div>
 </nav>
-
 <div class="hero" id="home">
-    <h1>ยินดีต้อนรับสู่ {{web_name}}</h1>
-    <p>{{slogan}}</p>
+    <h1>ยินดีต้อนรับสู่{{web_name}}</h1>
+    <p>Loem ipsum, dolor sit amet consectetur adipisicing elit. 
+    Laudantium quas eos accusamus facere, aspernatur, voluptates, eveniet doloribus nobis eaque dicta.</p>
+    
     <a href="#services">ดูบริการของเรา</a>
 </div>
-
-<section id="about">
-    <h2>เกี่ยวกับเรา</h2>
-    <p>{{web_name}} แหล่งเรียนรู้การเขียนโปรแกรมและสร้างเว็บไซต์ตั้งแต่พื้นฐาน</p>
-</section>
-
 <section id="services">
     <h2>บริการของเรา</h2>
-    <div class="cards">
-    
-    {% for c in courses %}
+    <div class="cards ">
         <div class="card">
-            <h3>{{c.title}}</h3>
-            <p class="">{{c.desc}}</p>
+            <h3>ข้อความต้อนรับ</h3>
+            <p class="">Lorem, ipsum dolor sit amet consectetur   adipisicing elit. Odit dolor inventore ullam provident
+                        ipsum velit amet doloribus consectetur ut quibsdam
+                        corruupti recusandae deleniti omnis, evenite iste eaque
+                        exercitationem? Est, aspernatur.</p>
+          
         </div>
-    {% endfor %}    
-        
-    </div>
+     </div>
 </section>
+
 
 <section id="contact">
     <h2>ติดต่อเรา</h2>
@@ -156,26 +154,27 @@ footer {
 </section>
 
 <footer>
-    <p>&copy; 2026 {{web_name}} สงวนลิขสิทธิ์.</p>
+    <p>&copy; 2026 เปิดโลก. สงวนลิขสิทธิ์.</p>
 </footer>
 
 </body>
-</html>
 
+</html> 
 """
 
 @app.route("/")
 def index():
     courses = [
-        {"title": "Python เบื้องต้น", "desc": "เรียนพื้นฐานไปด้วยกัน"}
+        {"name": "Python เบื้องต้น","desc": "เรียนพื้นฐานไปด้วยกัน" }
     ]
     return render_template_string(
         PAGE,
-        web_name="ห้องเรียนโค้ดดิ้ง",
+        web_name="ปิยฉัตร ",
         slogan="เรียนรู้การเขียนโปรแกรมจากศูนย์",
         courses=courses,
-        email="fokas060@gmail.com"
-    )
-    
+        email="theppharit@gmail.com"
+ )
+
+
 if __name__ == "__main__":
     app.run(debug=True)
