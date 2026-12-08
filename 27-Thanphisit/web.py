@@ -164,12 +164,12 @@ def index():
         {"title": "Python" "เบื่องต้น" , "desc": "ค่าขายไปด้วยกัน"}
     ]
     return render_template_string(
-        PAGE, 
-        web_name="Film shop",
-        slogan="ทำการขายไปด้วยกันตั้งแต่ศูนย์"
-        course=course,
-        email="oza07630@gmail.com"
-    )
+            PAGE,
+            web_name="Film Shop",
+            slogan="ค่าขายจากศูนย์ไปด้วยกัน",
+            courses=courses,
+            email="theppharit@gmail.com"
+        )
 
 if __name__ == "__main__":
     app.run(debug=True)
