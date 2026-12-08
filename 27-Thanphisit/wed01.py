@@ -155,7 +155,7 @@ PAGE = """
 </section>
 
 <footer>
-    <p>&copy; 2026 {{ web_name }} All rights reserved.</p>
+    <p>&copy; 2026 {{ web_name }} Thanphisit-27.</p>
 </footer>
 
 </body>
@@ -165,14 +165,16 @@ PAGE = """
 @app.route("/")
 def index():
     courses = [
-        {"title": "Python เบื้องต้น", "desc": "ค้าขายไปด้วยกัน"}
+        {"title": "Python เบื้องต้น", "desc": "ค้าขายไปด้วยกัน"},
+        {"title": "JavaScript เบื้องต้น", "desc": "ค้าขายไปด้วยกัน"},
+        {"title": "HTML & CSS เบื้องต้น", "desc": "ค้าขายไปด้วยกัน"},
     ]
     return render_template_string(
         PAGE,
         web_name="Film Shop",
         slogan="ค้าขายจากศูนย์ไปด้วยกัน",
         courses=courses,
-        email="theppharit@gmail.com"
+        email="oza07630@gmail.com"
     )
 
 if __name__ == "__main__":
