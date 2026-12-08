@@ -20,7 +20,7 @@ PAGE = """
         }
         body {
             font-family: "Saraban", "Tahoma", sans-serif;
-            color: #000000;
+            color: #111111;
             line-height: 1.6;
         }
 
@@ -44,6 +44,7 @@ PAGE = """
             color: #203015;
             text-decoration: none;
             margin-left: 1rem;
+            font-weight: 500;
         }
         nav a:hover {
             color: #d60a0a;
@@ -52,7 +53,7 @@ PAGE = """
         /* ส่วนหัว */
         .hero {
             background: linear-gradient(135deg, #3d0af5, #00fad0);
-            color: #fff;
+            color: #ffffff;
             text-align: center;
             padding: 100px 20px;
         }
@@ -69,6 +70,9 @@ PAGE = """
             text-decoration: none;
             border-radius: 30px;
             font-weight: bold;
+        }
+        .hero a:hover {
+            background-color: #f0eaff;
         }
 
         /* เนื้อหาแต่ละส่วน */
@@ -110,7 +114,7 @@ PAGE = """
             background-color: #4c0edb;
             color: #ffffff;
             text-align: center;
-            padding: 24px 0;
+            padding: 24px 16px;
         }
     </style>
 </head>
@@ -155,28 +159,30 @@ PAGE = """
 </section>
 
 <footer>
-    <p>&copy; 2026 {{ web_name }} ketsiree 68219100082.</p>
+    <p>&copy; 2026 {{ web_name }} | ketsiree 68219100082</p>
 </footer>
 
 </body>
 </html>
-
 """
+
 
 @app.route("/")
 def index():
     courses = [
-        {"title": "Python เบื้องต้น", "desc": "ตายไปกับฟิล์ม"},
-        {"title": "JavaScript เบื้องต้น", "desc": "ตายไปกับฟิล์ม"},
-        {"title": "HTML & CSS เบื้องต้น", "desc": "ตายไปกับฟิล์ม"},
+        {"title": "Python เบื้องต้น", "desc": "เรียนรู้พื้นฐานการเขียนโปรแกรม ตัวแปร เงื่อนไข และการสร้างเว็บด้วย Flask"},
+        {"title": "JavaScript เบื้องต้น", "desc": "เพิ่มการโต้ตอบให้หน้าเว็บ ใช้งาน DOM และพื้นฐานตรรกะการเขียนโค้ด"},
+        {"title": "HTML & CSS เบื้องต้น", "desc": "ออกแบบโครงสร้างเว็บ จัดเลย์เอาต์ และตกแต่งหน้าเว็บให้สวยงาม"},
     ]
     return render_template_string(
         PAGE,
-        web_name="อีควย",
-        slogan="ตายไปกับฟิล์ม",
+        web_name="Ketsiree Learn",
+        slogan="เริ่มต้นเขียนโค้ดและสร้างเว็บไซต์ได้ง่าย ๆ จากศูนย์",
+        about_text="แพลตฟอร์มรวบรวมบทเรียนและคอร์สพื้นฐานด้านการพัฒนาเว็บไซต์สำหรับผู้เริ่มต้น",
         courses=courses,
-        email="ketsiree.16040@gmail.com"
+        email="ketsiree.16040@gmail.com",
     )
+
 
 if __name__ == "__main__":
     app.run(debug=True)

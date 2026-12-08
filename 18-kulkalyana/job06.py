@@ -1,9 +1,14 @@
+from flask import Flask, render_template_string
+app = Flask(__name__)
+
+PAGE = """
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>บ้านแสนสุข</title>
+    <title>{{ web_name }}</title>
 </head>
 
 
@@ -111,7 +116,7 @@ footer {
 <body>
     
 <nav>
-    <span class="logo">บ้านแสนสุข</span>
+    <span class="logo">{{ web_name }}</span>
     <div class="">
         <a href="#home">หน้าแรก</a>
         <a href="#about">เกี่ยวกับเรา</a>
@@ -121,30 +126,53 @@ footer {
 </nav>
 
 <div class="hero" id="home">
-    <h1>ยินดีต้อนรับสู่บ้านแสนสุข</h1>
-    <p>Lorem ipsum, dolor sit amet consectetur adipisicin</p>
+    <h1>ยินดีต้อนรับสู่{{ web_name }}</h1>
+    <p>{{slogan}}</p>
     <a href="#services">ดูบริการของเรา</a>
 </div>
 
 <section id="services">
     <h2>บริการของเรา</h2>
     <div class="cards">
+    {% for course in course %}
         <div class="card">
-            <h3>ข้อความต้อนรับ</h3>
-            <p class="">Lorem, ipsum dolor sit amet consectetur</p>
+            <h3>{{course.title}}</h3>
+            <p class="">{{course.desc}}</p>
         </div>
+         {% endfor %}
     </div>
 </section>
 
 <section id="contact">
     <h2>ติดต่อเรา</h2>
-    <p>อีเมล</p>
+    <p>อีเมล: {{email}}</p>
 </section>
 
 <footer>
-    <p>&copy; 2026 บ้านแสนสุข. สงวนลิขสิทธิ์.</p>
+    <p>&copy; 2026 กุลกัลยาณ์ สงวนลิขสิทธิ์.</p>
 </footer>
 
 </body>
 
-</html>
+</html> 
+"""
+
+@app.route("/")
+def index():
+    courses = [
+        {"title": "Phython เบื้องต้น","desc": "เรียนพื้นฐานไปด้วยกัน"},
+        {"title": "PHP เบื้องต้น","desc": "เรียนพื้นฐานไปด้วยกัน"},
+        {"title": "java script เบื้องต้น","desc": "เรียนพื้นฐานไปด้วยกัน"},
+    ]
+    return render_template_string(
+               PAGE,
+                web_name="กุลกัลยาณ์",
+                slogan="เรียนรู้การเขียนโปรแกรมจากศูนย์",
+                courses=courses,
+                email="wamie2552@gmail.com"
+            
+    )
+    
+
+if __name__ == "_main_":
+    app.run(debug=True)
