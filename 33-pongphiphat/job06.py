@@ -1,9 +1,13 @@
+from flask import Flask, render_template_string, abort
+app = Flask(__name__)
+
+PAGE = """
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BangBird Shop</title>
+    <title>{{ web_name }}</title>
 </head>
 
 <style>
@@ -25,7 +29,7 @@ nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #354F52;
+    background-color: #155ecc;
     padding: 1rem 2rem;
     position: sticky;
     top: 0;
@@ -46,8 +50,8 @@ nav a:hover {
 }
 /* ส่วนหัวข้อใหญ่ */
 .hero {
-    background: linear-gradient(135deg, #CAD2C5, #84A98C);
-    color: #2F3E46;
+    background: linear-gradient(135deg, #881212, #84A98C);
+    color: #5015d8;
     padding: 100px 20px;
     text-align: center;
 }
@@ -60,7 +64,7 @@ nav a:hover {
     display: inline-block;
     margin-top: 24px;
     padding: 12px 28px;
-    background-color: #354F52;
+    background-color: #d60e62;
     color: #fff;
     text-decoration: none;
     font-weight: bold;
@@ -73,7 +77,7 @@ section {
 }
 section h2 {
     margin-bottom: 30px;
-    color: #354F52;
+    color: #4f5235;
     text-align: center;
 }
 /* การ์ด */
@@ -90,19 +94,19 @@ section h2 {
 }
 .card h3 {
     margin-bottom: 8px;
-    color: #354F52;
+    color: #f0720b;
 }
 /* ส่วนท้าย */
 footer {
-    background-color: #354F52;
+    background-color: #f3013d;
     color: #fff;
     text-align: center;
     padding: 24px;
 }
 
 .hero{
-    background: linear-gradient(135deg, #0de24d 0%, #6a196d 100%);
-    color: #fff;
+    background: linear-gradient(135deg, #28dd7a 0%, #a46fd4 100%);
+    color: #ffffff;
     padding: 100px 20px;
     text-align: center;
 }
@@ -140,7 +144,7 @@ section h2 {
 }
 
 .card {
-    background-color: #3fe0e0;
+    background-color: #0d9c9c;
     padding: 20px;
     border-radius: 10px;
    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -148,7 +152,7 @@ section h2 {
 }
 .card h3 {
     margin-bottom: 10px;
-    color: #0d47a1;
+    color: #000000;
 }
 
 Footer {
@@ -161,7 +165,7 @@ Footer {
 
 <body>
 
-<nav><span class="logo">BNAG BIRDZOETUN</span>
+<nav><span class="logo">{{ web_name }}</span>
 <div class="">
     <a href="home">หน้าแรก</a>
     <a href="about">เกี่ยวกับเรา</a>
@@ -171,7 +175,7 @@ Footer {
 ื</nav>
 
 <div class="hero" id="home">
-    <h1>ยินดีต้อนรับสู่ BangBird Shop</h1>
+    <h1>ยินดีต้อนรับสู่ {{ web_name }}</h1>
     <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Maiores officiis nostrum corrupti iste beatae nihil et distinctio facere deserunt ab sint non, facilis vero a eius numquam dicta ducimus sunt?</p>
     <a href="#service">ดูบริการของเรา</a>
 </div>
@@ -192,8 +196,23 @@ Footer {
 </section>
 
 <footer>
-    <p>&copy; 2026 BangBird Shop สงวนสิทธิ์</p>
+    <p>&copy; 2026 {{ web_name }} สงวนสิทธิ์</p>
 
 
 </body>
 </html>
+"""
+@app.route("/")
+def index():
+    courses = [
+        {"title": "python เบื้องต้น","desc": " เรียนพื้นฐานไปด้วยกัน."}
+    ]
+    return render_template_string(
+                                PAGE,
+        web_name="BangBird Shop",
+        slogan="เรียนรู้การเขียนโปรเเกรมจากศูนย์ ",
+        courses=courses,
+        email="pongphiphatyy@gmail.com"
+    )
+if __name__ == "__main__":
+    app.run(debug=True)
