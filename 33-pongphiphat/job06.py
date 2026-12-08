@@ -155,7 +155,7 @@ section h2 {
     color: #000000;
 }
 
-Footer {
+footer {
     background-color: #005be4;
     color: #ffffff;
     text-align: center;
@@ -176,27 +176,30 @@ Footer {
 
 <div class="hero" id="home">
     <h1>ยินดีต้อนรับสู่ {{ web_name }}</h1>
-    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Maiores officiis nostrum corrupti iste beatae nihil et distinctio facere deserunt ab sint non, facilis vero a eius numquam dicta ducimus sunt?</p>
+    <p>{{ slogan }}</p>
     <a href="#service">ดูบริการของเรา</a>
 </div>
 
 <section id="service">
     <h2>บริการของเรา</h2>
     <div class="cards">
+    {% for c in courses %}
         <div class="card">
-            <h3>ช้อความต้อนรับ</h3>
-            <p class="lorem">Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, voluptatum.</p>
+            <h3>{{ c.title }}</h3>
+            <p class="lorem">{{ c.desc }}</p>
         </div>
+    {% endfor %}
     </div>
 </section>
 
 <section id="contact">
     <h2>ติดต่อเรา</h2>
-    <p>อีเมล</p>
+    <p>อีเมล: {{ email }}</p>
 </section>
 
 <footer>
-    <p>&copy; 2026 {{ web_name }} สงวนสิทธิ์</p>
+    <p>&copy; 2026 {{ web_name }} pongphiphat 68219100033</p>
+</footer>
 
 
 </body>
@@ -205,11 +208,15 @@ Footer {
 @app.route("/")
 def index():
     courses = [
-        {"title": "python เบื้องต้น","desc": " เรียนพื้นฐานไปด้วยกัน."}
+        {"title": "python เบื้องต้น","desc": " เรียนพื้นฐานไปด้วยกัน."},
+        {"title": "JavaScript เบื้องต้น","desc": " มาเรียนด้วยกัน."},
+        {"title": "C## เบื้องต้น","desc": " มาเรียนด้วยกัน."},
+        {"title": "C## เบื้องต้น","desc": " มาเรียนด้วยกัน."}
+        
     ]
     return render_template_string(
                                 PAGE,
-        web_name="BangBird Shop",
+        web_name="ห้องเรียนของนาย เบิร์ด",
         slogan="เรียนรู้การเขียนโปรเเกรมจากศูนย์ ",
         courses=courses,
         email="pongphiphatyy@gmail.com"

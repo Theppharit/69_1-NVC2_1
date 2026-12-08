@@ -1,5 +1,4 @@
-from flask import Flask, render_template_string
-
+from flask import Flask, render_template_string, abort
 app = Flask(__name__)
 
 PAGE = """
@@ -10,29 +9,31 @@ PAGE = """
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{web_name}}</title>
-    <style>
+</head>
 
+<style>
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+
 }
 html {
     scroll-behavior: smooth;
 }
 body {
-    font-family: "Sarabun", "Tahoma", sans-serif;
+    font-family: "saraban", "Tahoma", sans-serif;
     color: #333;
     line-height: 1.6;
 }
 
-/* เมนูด้านบน */
+/* เมนูนำทาง */
 nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #333333;
-    padding: 1rem 2rem;
+    background-color: #f8f8f8;
+    padding: 1rem 2rem; 
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -48,12 +49,12 @@ nav a {
     margin-left: 1rem;
 }
 nav a:hover {
-    color: #ffd580;
+    color: #f53d3d;
 }
 
 /* ส่วนหัวข้อใหญ่ */
 .hero {
-    background: linear-gradient(135deg, #237f3a, #641294);
+    background: linear-gradient(135deg, #eba5e1, #374666);
     color: #fff;
     padding: 100px 20px;
     text-align: center;
@@ -72,19 +73,17 @@ nav a:hover {
     font-weight: bold;
     border-radius: 30px;
 }
-
-/* เนื้อหาแต่ละส่วน */
+/* เนื้อหาเเต่ละส่วน */
 section {
     max-width: 960px;
     margin: 0 auto;
     padding: 60px 20px;
 }
 section h2 {
-    text-align: center;
-    margin-bottom: 30px;
-    color: #115277;
+   text-align: center;
+   margin-bottom: 30px;
+   color: #115277;
 }
-
 /* การ์ด */
 .cards {
     display: grid;
@@ -107,75 +106,71 @@ footer {
     background-color: #814e4e;
     color: #fff;
     text-align: center;
-    padding: 24px;
+    margin-top: 24px;
 }
-
 </style>
-</head>
-
 <body>
-    
+
 <nav>
-    <span class="logo">{{web_name}}</span>
+    <span class="ตอกอ">{{web_name}}</span>
     <div class="">
-        <a href="#home">หน้าแรก</a>
-        <a href="#about">เกี่ยวกับเรา</a>
+        <a href="#home">หน้าเเรก</a>
+        <a href="#about">เกี่ยวกับกับเรา</a>
         <a href="#services">บริการ</a>
         <a href="#contact">ติดต่อเรา</a>
-    </div>
+     </div>
 </nav>
 
 <div class="hero" id="home">
-    <h1>ยินดีต้อนรับสู่ {{web_name}}</h1>
+    <h1>{{web_name}}</h1>
     <p>{{slogan}}</p>
-    <a href="#services">ดูบริการของเรา</a>
+    <a href="#services">ดูบริการ</a>
 </div>
-
-<section id="about">
-    <h2>เกี่ยวกับเรา</h2>
-    <p>{{web_name}} แหล่งเรียนรู้การเขียนโปรแกรมและสร้างเว็บไซต์ตั้งแต่พื้นฐาน</p>
-</section>
 
 <section id="services">
     <h2>บริการของเรา</h2>
     <div class="cards">
     
-    {% for c in courses %}
-        <div class="card">
+    {% for  c in courses %} 
+        <div ciass="card">
             <h3>{{c.title}}</h3>
-            <p class="">{{c.desc}}</p>
+            <p class="">lorem ipsum dolor sit amet</p>
         </div>
-    {% endfor %}    
+        {% endfor %} 
         
     </div>
 </section>
 
 <section id="contact">
     <h2>ติดต่อเรา</h2>
-    <p>อีเมล: {{email}}</p>
+    <p> อีเมล: {{email}}</p>
 </section>
 
 <footer>
-    <p>&copy; 2026 {{web_name}} สงวนลิขสิทธิ์.</p>
+    <p>&copy; 2026 {{web_name}}. Supassara 68219100029.</p>
 </footer>
+
+
 
 </body>
 </html>
 
 """
 
-@app.route("/")
+@app. route("/")
 def index():
     courses = [
-        {"title": "Python เบื้องต้น", "desc": "เรียนพื้นฐานไปด้วยกัน"}
+        {"title":  "Phython เบื้องต้น" , "desc":
+            "เรียนพื้นฐานไปด้วยกานนนน"}
     ]
+    
     return render_template_string(
-        PAGE,
-        web_name="ห้องเรียนโค้ดดิ้ง",
-        slogan="เรียนรู้การเขียนโปรแกรมจากศูนย์",
-        courses=courses,
-        email="fokas060@gmail.com"
+                                    PAGE,
+            web_name="ห้องเรียนของ แต้งกิ้ววววว",
+            slogan="เรียนรู้การเขียนโปรเเกรมจากศูนย์ ",
+            courses=courses,
+            email="wijobsupatsara@gmail.com"
     )
     
-if __name__ == "__main__":
+if __name__=="__main__":
     app.run(debug=True)
