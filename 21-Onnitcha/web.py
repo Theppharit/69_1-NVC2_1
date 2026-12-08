@@ -1,55 +1,59 @@
+PAGE = """
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>rorow</title>
+    <title>บ้านแสนสุข</title>
 </head>
+
 
 <style>
 
 * {
-  margin: 0;
+    margin: 0;
     padding: 0;
-box-sizing: border-box;
+    box-sizing: border-box;
 }
 html {
     scroll-behavior: smooth;
 }
 body {
-    font-family: "Saraban", "Tahoma", sans-serif;
-    color: #333;
+    font-family: "saraban", "Tahoma", sans-serif;
+    color:#333;
     line-height: 1.6;
 }
+
 /* เมนูด้านบน */
 nav {
-display: flex;
-justify-content: space-between;
-align-items: center;
-background-color: #00a2ff;
-padding: 1rem 2rem;
-position: sticky;
-top: 0;
-z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f8f8f8;
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 nav .logo {
-    color: #050505;
+    color: #338cc0;
     font-size: 1.2rem;
     font-weight: bold;
 }
 nav a {
-    color: #fff0f0;
+    color: #a652eb;
     text-decoration: none;
     margin-left: 1rem;
-
 }
 nav a:hover {
-    color: #ffd580;
+    color: #aad482;
 }
-/* ส่วนห้วข้อใหญ่ */
+
+/* ส่วนหัวข้อใหญ่ */
 .hero {
-    background: linear-gradient(135deg, #00c3ff, #0026ff);
-    color: #fff;
+    background: linear-gradient(135deg, #e6e47c, #c77ace);
+    color: #0066ff;
     padding: 100px 20px;
     text-align: center;
 }
@@ -61,46 +65,46 @@ nav a:hover {
     display: inline-block;
     margin-top: 24px;
     padding: 12px 28px;
-    background-color: #fff;
-    color: #a200ff;
+    background-color: #5428ce;
+    color: #0f0f0f;
     text-decoration: none;
     font-weight: bold;
     border-radius: 30px;
-
 }
+
 /* เนื้อหาแต่ละส่วน */
 section {
     max-width: 960px;
     margin: 0 auto;
-padding: 60px 20px;
-
+    padding: 60px 20px;
 }
 section h2 {
     text-align: center;
     margin-bottom: 30px;
-color: #0026ff;
+    color: #0065fd;
 }
+
 /* การ์ด */
 .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(240px, lfr));
     gap: 20px;
-    
 }
-.cards {
-    background-color: #d8d8d8;
+.card {
+    background-color: #86e78b;
     padding: 24px;
     border-radius: 12px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 6px rgba(rgb(28, 202, 150), green, rgb(61, 61, 219), alpha);
 }
-.cards h3 {
-    margin-bottom: 8xp;
-    color: #00a2ff;
+.card h3 {
+    margin-bottom: 8px;
+    color: #456596;
 }
+
 /* ส่วนท้าย */
 footer {
-    background-color: #00a2ff;
-    color: #fff;
+    background-color: #5428ce;
+    color: #0066ff;
     text-align: center;
     padding: 24px;
 }
@@ -109,7 +113,7 @@ footer {
 <body>
     
 <nav>
-    <span class="logo"></span>
+    <span class="logo">บ้านแสนสุข</span>
     <div class="">
         <a href="#home">หน้าแรก</a>
         <a href="#about">เกี่ยวกับเรา</a>
@@ -119,8 +123,8 @@ footer {
 </nav>
 
 <div class="hero" id="home">
-    <h1>ยินดีต้อนรับสู่มอนิ่ง</h1>
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Alias unde, dolorum explicabo, eius vel voluptas ad sit qui amet dignissimos repellat cum corrupti eligendi! Facilis sapiente ducimus natus aliquid non.</p>
+    <h1>ยินดีต้อนรับสู่บ้านแสนสุข</h1>
+    <p>Lorem ipsum, dolor sit amet consectetur adipisicin</p>
     <a href="#services">ดูบริการของเรา</a>
 </div>
 
@@ -129,7 +133,7 @@ footer {
     <div class="cards">
         <div class="card">
             <h3>ข้อความต้อนรับ</h3>
-            <p class="">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Maxime obcaecati in saepe officiis veritatis earum, sint, eius laborum aliquam soluta debitis optio minus. Sit dolorem, nobis illo quibusdam minus placeat!</p>
+            <p class="">Lorem, ipsum dolor sit amet consectetur</p>
         </div>
     </div>
 </section>
@@ -140,8 +144,9 @@ footer {
 </section>
 
 <footer>
-    <p>&copy; 2026 มอนิ่ง. สงวนลิขสิทธิ์.</p>
+    <p>&copy; 2026 บ้านแสนสุข. สงวนลิขสิทธิ์.</p>
 </footer>
 
 </body>
-</html>
+
+</html> """
