@@ -2,6 +2,7 @@ from flask import Flask, render_template_string
 
 app = Flask(__name__)
 
+
 PAGE = """
 
 
@@ -171,13 +172,12 @@ PAGE = """
 <section id="service">
     <h2>บริการของเรา</h2>
     <div class="cards">
-    
-    {% for s in courses %}
+        {% for c in courses %}
         <div class="card">
-            <h3>{{ s.title }}</h3>
-            <p>{{ s.desc }}</p>
-        
-    {% endfor %}
+            <h3>{{ c.title }}</h3>
+            <p>{{ c.desc }}</p>
+        </div>
+        {% endfor %}
     </div>
 </section>
 
