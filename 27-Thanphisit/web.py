@@ -134,12 +134,12 @@ footer {
     <h2>บริการของเรา</h2>
     <div class="cards">
 
-    {%% for c in courses %%}
+    {% for c in courses %}
         <div class="card">
             <h3>{{c.title}}</h3>
             <p class="">{{c.desc}}</p>
         </div>
-    {%% endfor %%}
+    {% endfor %}
 
     </div>
 </section>
@@ -150,7 +150,7 @@ footer {
 </section>
 
 <footer>
-    <p>&copy; 2023 Film shop. All rights reserved.</p>
+    <p>&copy; 2023 {{ web_name }} All rights reserved.</p>
 </footer>
 
 </body>
