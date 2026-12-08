@@ -152,11 +152,11 @@ footer {
 
 <section id="contact">
     <h2>ติดต่อเรา</h2>
-    <p>อีเมล: {{email}}</p>
+    <p>อีเมล: {{email}} </p>
 </section>
 
 <footer>
-    <p>&copy; 2026 {{web_name}} สงวนลิขสิทธิ์.</p>
+    <p>&copy; 2026 {{web_name}} Suaspin 68219100037.</p>
 </footer>
 
 </body>
@@ -167,11 +167,13 @@ footer {
 @app.route("/")
 def index():
     courses = [
-        {"title": "Python เบื้องต้น", "desc": "เรียนพื้นฐานไปด้วยกัน"}
+        {"title": "Python เบื้องต้น", "desc": "เรียนพื้นฐานไปด้วยกัน"},
+        {"title": "JavaScript เบื้องต้น", "desc": "เรียนพื้นฐานไปด้วยกัน"},
+        {"title": "HTML & CSS เบื้องต้น", "desc": "เรียนพื้นฐานไปด้วยกัน"},
     ]
     return render_template_string(
         PAGE,
-        web_name="ห้องเรียนโค้ดดิ้ง",
+        web_name="Bangkas Shop",
         slogan="เรียนรู้การเขียนโปรแกรมจากศูนย์",
         courses=courses,
         email="fokas060@gmail.com"
