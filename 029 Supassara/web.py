@@ -135,10 +135,14 @@ footer {
 <section id="services">
     <h2>บริการของเรา</h2>
     <div class="cards">
+    {% for c.title in courses %}
+    
         <div class="card">
-            <h3>ข้อความต้อนรับ</h3>
+            <h3>{{ c.title }}</h3>
             <p class="">lorem ipsum dolor sit amet consectetur adipisicing elit. Nihil dolorem minus quidem. Sint minus a doloribus, veniam ut ducimus quia architecto dolorem, aliquam porro id qui necessitatibus. Quos, modi recusandae?</p>
         </div>
+    {% endfor%}
+        
     </div>
 </section>
 
@@ -170,4 +174,4 @@ def home():
         email="wijobsupatsara@gmail.com"
     )
     if __name__ == '__main__':
-        app.run(debug=true)
+        app.run(debug=True)

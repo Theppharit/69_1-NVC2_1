@@ -1,9 +1,15 @@
+from flask import Flask , raner_template_string
+
+app = Flask(__name__)
+
+PAGE = """
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>สวัสดีคราฟ</title>
+    <title>{{web_name}}</title>
 </head>
 
 <style>
@@ -44,12 +50,12 @@ nav a {
     margin-left: 1rem;
 }
 nav a:hover {
-    color: #ffd580;
+    color: #f53d3d;
 }
 
 /* ส่วนหัวข้อใหญ่ */
 .hero {
-    background: linear-gradient(135deg, #237f3a, #641294);
+    background: linear-gradient(135deg, #eba5e1, #374666);
     color: #fff;
     padding: 100px 20px;
     text-align: center;
@@ -107,7 +113,7 @@ footer {
 <body>
 
 <nav>
-    <span class="เจ่เจ้"></span>
+    <span class="เจ่เจ้">{{web_name}}</span>
     <div class="">
         <a href="#home">หน้าเเรก</a>
         <a href="#about">เกี่ยวกับกับเรา</a>
@@ -117,31 +123,55 @@ footer {
 </nav>
 
 <div class="hero" id="home">
-    <h1>ยินดีต้อนรับเข้าสู่สวัสดีคราฟ</h1>
-    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+    <h1>{{web_name}}</h1>
+    <p>{{slogan}}</p>
     <a href="#services">ดูบริการ</a>
 </div>
 
 <section id="services">
     <h2>บริการของเรา</h2>
     <div class="cards">
+    
+    {% for  c in courses %} 
         <div ciass="card">
-            <h3>ข้อความต้อนรับ</h3>
+            <h3>{{c.title}}</h3>
             <p class="">lorem ipsum dolor sit amet</p>
         </div>
+        {% endfor %} 
+        
     </div>
 </section>
 
 <section id="contact">
     <h2>ติดต่อเรา</h2>
-    <p>อีเมล</p>
+    <p> อีเมลซ {{emai}}</p>
 </section>
 
 <footer>
-    <p>&copy; 2023 สวัสดีคราฟ. สงวนลิขสิทธิ์.</p>
+    <p>&copy; 2026 {{web_name}}. สงวนลิขสิทธิ์.</p>
 </footer>
 
 
 
 </body>
 </html>
+
+"""
+
+@app. route("/")
+def index():
+    courses = [
+        {"title":  "Phython เบื้องต้น" , "desc":
+            "เรียนพท้ยฐานไปด้วยก้นน"}
+    ]
+    
+    return render_temlate_string(
+        PAGE,
+        web_name="ห้องเรียนโค้ดเด้อ",
+        slogan="หิวลาบ",
+        courses= courses,
+        email="jirapan998899@gmail.com"
+    )
+    
+if __name__=="__main__":
+    app.run(debug=True)
