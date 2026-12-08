@@ -148,7 +148,7 @@ footer {
 </section>
 
 <footer>
-    <p>&copy; 2026 {{web_name}}. สงวนลิขสิทธิ์.</p>
+    <p>&copy; 2026 {{web_name}}. Supassara 68219100029 .</p>
 </footer>
 
 
@@ -162,12 +162,12 @@ footer {
 def index():
     courses = [
         {"title":  "Phython เบื้องต้น" , "desc":
-            "เรียนพื้นฐานไปด้วยกานน"}
+            "เรียนพื้นฐานไปด้วยกานนนน"}
     ]
     
     return render_temlate_string(
         PAGE,
-        web_name="ห้องเรียนโค้ดดิ้ง",
+        web_name="ห้องเรียนโค้ดดิ้งงงง",
         slogan="monchhichi",
         courses= courses,
         email="wijobsupatsara@gmail.com"
