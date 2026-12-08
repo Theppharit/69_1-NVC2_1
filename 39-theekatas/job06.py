@@ -1,9 +1,16 @@
+from flask import Flask, render_template_string
+
+app = Flask(__name__)
+
+PAGE = """
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>helloworld!</title>
+    <title> {{web_name}}</title>
 </head>
 
 <style>
@@ -112,7 +119,7 @@ footer {
  <body>
 
     <nav>
-        <span class="logo">helloworld!</span>
+        <span class="logo">{{web_name}}</span>
         <div class="">
             <a href="#home">หน้าเเรก</a>
             <a href="#about">เกี่ยวกับเรา</a>
@@ -123,29 +130,58 @@ footer {
 
 
     <div class="hero" id="home">
-        <h1>ยินดีต้อนรับสู่helloworld!</h1>
-        <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Odio nihil quae tenetur asperiores optio quas, laudantium, consequuntur ipsum recusandae tempore veniam non nemo assumenda accusantium totam, eum dolorum similique suscipit.</p>
+        <h1>ยินดีต้อนรับสู่{{web_name}}!</h1>
+        <p>{{slogan}}</p>
         <a href="#services">ดูบริการของเรา</a>
     </div>
 
     <section id="services">
         <h2>บริการของเรา</h2>
         <div class="cards">
+        
+        {% for c in courses %}
             <div class="card">
-                <h3>ข้อความต้อนรับ</h3>
-                <p class="">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Eius expedita repellat ab omnis aspernatur, quis debitis nobis fugiat, necessitatibus esse a explicabo, asperiores possimus laboriosam delectus consequuntur recusandae accusantium repudiandae.</p>
+                <h3>{{c.title}}</h3>
+                <p class="">{{c.desc}}</p>
             </div>
+            
+    {%endfor%}
+        
         </div>
     </section>
 
     <section id="contact">
         <h2>ติดต่อเรา</h2>
-        <p>อีเมล</p>
+        <p>อีเมล: {{email}}</p>
     </section>
 
     <footer>
-        <p>&copy; 2023 helloworld!. All rights reserved.</p>
+        <p>&copy; 2026 {{web_name}}. ทีฆทัศน์ ประทีปะเสน 68219100039.</p>
     </footer>
 
 </body>
 </html>
+
+
+
+"""
+
+@app.route("/")
+def index():
+    courese = [
+        {"title": "ฟังเพลงสากล" , "desc":"เพลงสากลต่่างๆ ที่คุณชื่นชอบ"},
+        {"title": "ฟังเพลงไทย" , "desc":"เพลงไทยต่่างๆ ที่คุณชื่นชอบ"},
+        {"title": "ฟังเพลงลูกทุ่ง" , "desc":"เพลงลูกทุ่งต่่างๆ ที่คุณชื่นชอบ"},
+    ]
+    return render_template_string(
+        PAGE,
+        web_name="music revive",
+        slogan="ฟังเพลงเพราะๆ ได้ทุกที่ทุกเวลา ฟรีๆ",
+        courses=courese,
+        email="lantaolnwza007@gmail.com"
+    )
+
+if __name__ == "__main__":
+    app.run(debug=True)
+        
+    
