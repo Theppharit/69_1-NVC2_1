@@ -3,10 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Film shop</title>
+    <title>บ้านแสนสุข</title>
 </head>
 
-<style> 
+
+<style>
+
 * {
     margin: 0;
     padding: 0;
@@ -16,8 +18,8 @@ html {
     scroll-behavior: smooth;
 }
 body {
-    font-family: "Saraban", "Tahoma",  "sans-serif";
-    color: #000000;
+    font-family: "saraban", "Tahoma", sans-serif;
+    color:#333;
     line-height: 1.6;
 }
 
@@ -26,32 +28,32 @@ nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #ff9696;
+    background-color: #f8f8f8;
     padding: 1rem 2rem;
     position: sticky;
     top: 0;
     z-index: 1000;
 }
 nav .logo {
-    font-size: 1.5rem;
+    color: #338cc0;
+    font-size: 1.2rem;
     font-weight: bold;
-    color: #6200ff;
 }
 nav a {
-    color: #203015;
+    color: #a652eb;
     text-decoration: none;
     margin-left: 1rem;
 }
 nav a:hover {
-    color: #d60a0a;
+    color: #aad482;
 }
 
-/* ส่วนหัว */
+/* ส่วนหัวข้อใหญ่ */
 .hero {
-    background: linear-gradient(135deg, #3d0af5, #0cd3d3);
-    color: #fff;
-    text-align: center;
+    background: linear-gradient(135deg, #e6e47c, #c77ace);
+    color: #0066ff;
     padding: 100px 20px;
+    text-align: center;
 }
 .hero h1 {
     font-size: 2.5rem;
@@ -59,11 +61,12 @@ nav a:hover {
 }
 .hero a {
     display: inline-block;
-    margin-top: 20px;
-    padding: 12px 30px;
-    background-color: #ffffff;
-    color: #6200ff;
+    margin-top: 24px;
+    padding: 12px 28px;
+    background-color: #5428ce;
+    color: #0f0f0f;
     text-decoration: none;
+    font-weight: bold;
     border-radius: 30px;
 }
 
@@ -74,42 +77,41 @@ section {
     padding: 60px 20px;
 }
 section h2 {
-    font-size: center;
-    margin-bottom: 3%;
-    color: #6200ff;
+    text-align: center;
+    margin-bottom: 30px;
+    color: #0065fd;
 }
 
 /* การ์ด */
 .cards {
-    display: flex;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, lfr));
     gap: 20px;
 }
 .card {
-    background-color: #b3abab;
+    background-color: #86e78b;
     padding: 24px;
     border-radius: 12px;
-    box-shadow: 0 4px 8px rgba(10, 30, 214, 0.1);
+    box-shadow: 0 4px 6px rgba(rgb(28, 202, 150), green, rgb(61, 61, 219), alpha);
 }
 .card h3 {
-    margin-bottom: 10px;
-    color: #1c78ad;
+    margin-bottom: 8px;
+    color: #456596;
 }
 
 /* ส่วนท้าย */
 footer {
-    background-color: #4c0edb;
-    color: #ffffff;
+    background-color: #5428ce;
+    color: #0066ff;
     text-align: center;
-    padding: 24px 0;
+    padding: 24px;
 }
-
 </style>
 
 <body>
     
-ื<nav>
-    <span class="logo">Film shop</span>
+<nav>
+    <span class="logo">บ้านแสนสุข</span>
     <div class="">
         <a href="#home">หน้าแรก</a>
         <a href="#about">เกี่ยวกับเรา</a>
@@ -119,8 +121,8 @@ footer {
 </nav>
 
 <div class="hero" id="home">
-    <h1>ยินดีต้อนรับสู่Film shop</h1>
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Porro sit neque libero error fuga necessitatibus ut ducimus veritatis aliquam omnis totam, praesentium aperiam, exercitationem in repellendus perspiciatis. Tempora, perferendis vel!</p>
+    <h1>ยินดีต้อนรับสู่บ้านแสนสุข</h1>
+    <p>Lorem ipsum, dolor sit amet consectetur adipisicin</p>
     <a href="#services">ดูบริการของเรา</a>
 </div>
 
@@ -128,8 +130,8 @@ footer {
     <h2>บริการของเรา</h2>
     <div class="cards">
         <div class="card">
-            <h3>ข้อความยินดีต้อนรับ</h3>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Porro sit neque libero error fuga necessitatibus ut ducimus veritatis aliquam omnis totam, praesentium aperiam, exercitationem in repellendus perspiciatis. Tempora, perferendis vel!</p>
+            <h3>ข้อความต้อนรับ</h3>
+            <p class="">Lorem, ipsum dolor sit amet consectetur</p>
         </div>
     </div>
 </section>
@@ -140,8 +142,9 @@ footer {
 </section>
 
 <footer>
-    <p>&copy; 2023 Film shop. All rights reserved.</p>
+    <p>&copy; 2026 บ้านแสนสุข. สงวนลิขสิทธิ์.</p>
 </footer>
 
 </body>
+
 </html>
