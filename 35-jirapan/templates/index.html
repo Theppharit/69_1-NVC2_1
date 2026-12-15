@@ -12,12 +12,12 @@
     <!-- ส่วนหัวเว็บไซต์ (Navbar) -->
     <header class="navbar">
         <div class="container nav-content">
-            <h1 class="logo">🪄 {{ info.name }}</h1>
+            <h1 class="logo magic-touch">🪄 {{ info.name }}</h1>
             <nav>
-                <a href="#about">เกี่ยวกับสำนัก</a>
-                <a href="#impact">พลังรักษ์โลก</a>
-                <a href="#products">คลังไอเทม Zero Waste</a>
-                <a href="#order" class="btn-nav">ส่งนกฮูกสั่งซื้อ</a>
+                <a href="#about" class="magic-touch">เกี่ยวกับสำนัก</a>
+                <a href="#impact" class="magic-touch">พลังรักษ์โลก</a>
+                <a href="#products" class="magic-touch">คลังไอเทม Zero Waste</a>
+                <a href="#order" class="btn-nav magic-touch">ส่งนกฮูกสั่งซื้อ</a>
             </nav>
         </div>
     </header>
@@ -26,23 +26,23 @@
     <div class="house-switcher">
         <div class="container switcher-content">
             <span>🎩 หมวกคัดสรรธีมสี:</span>
-            <button onclick="setHouse('theme-ravenclaw')" class="house-btn btn-ravenclaw">🦅 เรเวนคลอ (น้ำเงิน)</button>
-            <button onclick="setHouse('theme-gryffindor')" class="house-btn btn-gryffindor">🦁 กริฟฟินดอร์ (แดง)</button>
-            <button onclick="setHouse('theme-slytherin')" class="house-btn btn-slytherin">🐍 สลิธีริน (เขียว)</button>
-            <button onclick="setHouse('theme-hufflepuff')" class="house-btn btn-hufflepuff">🦡 ฮัฟเฟิลพัฟ (เหลือง)</button>
+            <button onclick="setHouse('theme-ravenclaw')" class="house-btn btn-ravenclaw magic-touch">🦅 เรเวนคลอ (น้ำเงิน)</button>
+            <button onclick="setHouse('theme-gryffindor')" class="house-btn btn-gryffindor magic-touch">🦁 กริฟฟินดอร์ (แดง)</button>
+            <button onclick="setHouse('theme-slytherin')" class="house-btn btn-slytherin magic-touch">🐍 สลิธีริน (เขียว)</button>
+            <button onclick="setHouse('theme-hufflepuff')" class="house-btn btn-hufflepuff magic-touch">🦡 ฮัฟเฟิลพัฟ (เหลือง)</button>
         </div>
     </div>
 
-    <!-- ส่วนแบนเนอร์หลัก (พื้นหลังปราสาทฮอกวอตส์ + รูปสติกเกอร์ด้านขวา) -->
+    <!-- ส่วนแบนเนอร์หลัก -->
     <section class="hero" style="background-image: linear-gradient(rgba(9, 16, 38, 0.72), rgba(9, 16, 38, 0.85)), url('{{ url_for('static', filename='images/hogwarts_bg.jpg') }}');">
         <div class="container hero-flex">
             <div class="hero-text">
                 <span class="subtitle">✦ HOGWARTS ECO-MAGIC & SUSTAINABILITY ✦</span>
                 <h2>{{ info.slogan }}</h2>
                 <p>{{ info.mission }}</p>
-                <a href="#products" class="btn-primary">✨ เปิดคลังไอเทมรักษ์โลก</a>
+                <a href="#products" class="btn-primary magic-touch">✨ เปิดคลังไอเทมรักษ์โลก</a>
             </div>
-            <div class="hero-image">
+            <div class="hero-image magic-touch">
                 <img src="{{ url_for('static', filename='images/magic_stickers.png') }}" alt="Hogwarts Magic Stickers">
             </div>
         </div>
@@ -62,15 +62,15 @@
         <div class="container">
             <h3 class="section-title">🌿 ผลลัพธ์เวทมนตร์สีเขียวที่ 4 บ้านสร้างร่วมกัน</h3>
             <div class="impact-grid">
-                <div class="impact-card">
+                <div class="impact-card magic-touch">
                     <h4>{{ impact.plastic_saved_kg }} กก.</h4>
                     <p>ขยะพลาสติกที่ถูกเสกให้หายไป</p>
                 </div>
-                <div class="impact-card">
+                <div class="impact-card magic-touch">
                     <h4>{{ impact.trees_planted }} ต้น</h4>
                     <p>ต้นไม้ที่ปลูกคืนสู่ป่าต้องห้าม</p>
                 </div>
-                <div class="impact-card">
+                <div class="impact-card magic-touch">
                     <h4>{{ impact.carbon_reduced_kg }} กก.</h4>
                     <p>ก๊าซคาร์บอนที่ลดลงในชั้นบรรยากาศ</p>
                 </div>
@@ -78,16 +78,15 @@
         </div>
     </section>
 
-    <!-- ส่วนแสดงรายการสินค้า (ดึงภาพสติกเกอร์มาโชว์ในการ์ดแต่ละใบ) -->
+    <!-- ส่วนแสดงรายการสินค้า -->
     <section id="products" class="products-section">
         <div class="container">
             <h3 class="section-title">🧪 คลังสินค้ารักษ์โลก (Zero Waste Items)</h3>
             <div class="product-grid">
                 {% for item in products %}
-                <div class="product-card">
+                <div class="product-card magic-touch">
                     <div>
                         <span class="badge">✦ {{ item.badge }}</span>
-                        <!-- กรอบแสดงรูปภาพสินค้าที่เจาะมาจากแผ่นสติกเกอร์ -->
                         <div class="sticker-frame" style="background-image: url('{{ url_for('static', filename='images/magic_stickers.png') }}'); background-position: {{ item.bg_pos }};"></div>
                         <h4>{{ item.name }}</h4>
                         <p class="desc">{{ item.description }}</p>
@@ -96,7 +95,7 @@
                         <div class="eco-tag">🌱 {{ item.eco_point }}</div>
                         <div class="price-row">
                             <span class="price">{{ item.price }} บาท</span>
-                            <a href="#order" class="btn-buy">เลือกไอเทม</a>
+                            <a href="#order" class="btn-buy magic-touch">เลือกไอเทม</a>
                         </div>
                     </div>
                 </div>
@@ -128,7 +127,7 @@
                         <label>จำนวน (ชิ้น):</label>
                         <input type="number" name="quantity" value="1" min="1" max="50" required>
                     </div>
-                    <button type="submit" class="btn-primary full-width">🪄 ยืนยันคำสั่งซื้อ</button>
+                    <button type="submit" class="btn-primary full-width magic-touch">🪄 ยืนยันคำสั่งซื้อ</button>
                 </form>
             </div>
         </div>
@@ -143,11 +142,51 @@
         </div>
     </footer>
 
-    <!-- สคริปต์สลับสีทั้ง 4 บ้าน -->
+    <!-- สคริปต์สลับสี 4 บ้าน และเสกอิโมจิเวทมนตร์เมื่อสัมผัส/คลิก -->
     <script>
         function setHouse(houseClass) {
             document.body.className = houseClass;
         }
+
+        // รายการอิโมจิเวทมนตร์และรักษ์โลก
+        const magicEmojis = ['✨', '🪄', '⚡', '🦉', '🌿', '🔮', '🌟', '🍃'];
+        let lastSpawn = 0;
+
+        function createMagicParticle(x, y) {
+            const particle = document.createElement('span');
+            particle.className = 'magic-particle';
+            particle.innerText = magicEmojis[Math.floor(Math.random() * magicEmojis.length)];
+            
+            // สุ่มทิศทางการกระจายตัว
+            const offsetX = (Math.random() - 0.5) * 60;
+            particle.style.left = (x + offsetX) + 'px';
+            particle.style.top = y + 'px';
+            
+            document.body.appendChild(particle);
+
+            // ลบออกเมื่ออนิเมชันจบ
+            setTimeout(() => {
+                particle.remove();
+            }, 1000);
+        }
+
+        // เสกอิโมจิเมื่อนำเมาส์ไปสัมผัสโดนปุ่ม การ์ด หรือไอคอนที่มีคลาส magic-touch
+        document.querySelectorAll('.magic-touch').forEach(el => {
+            el.addEventListener('mousemove', (e) => {
+                const now = Date.now();
+                if (now - lastSpawn > 90) { // หน่วงเวลาไม่ให้เยอะจนบังหน้าจอ
+                    createMagicParticle(e.pageX, e.pageY);
+                    lastSpawn = now;
+                }
+            });
+
+            el.addEventListener('click', (e) => {
+                // ระเบิดอิโมจิ 5 อันพร้อมกันตอนคลิก!
+                for (let i = 0; i < 5; i++) {
+                    createMagicParticle(e.pageX, e.pageY);
+                }
+            });
+        });
     </script>
 
 </body>
