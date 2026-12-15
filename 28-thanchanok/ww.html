@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ business_name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<style>* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f5f8f1;
+    color: #31533b;
+    line-height: 1.7;
+}
+
+nav {
+    background: #245c3a;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+.hero {
+    background: #dcebd6;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    color: #245c3a;
+}
+
+.hero h2 {
+    margin: 15px;
+}
+
+.btn {
+    display: inline-block;
+    background: #245c3a;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    margin-top: 20px;
+}
+
+section {
+    padding: 65px 10%;
+    text-align: center;
+}
+
+section h2 {
+    margin-bottom: 25px;
+}
+
+.products {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    width: 230px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px #0002;
+}
+
+.emoji {
+    font-size: 55px;
+}
+
+.card button {
+    background: #438653;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 20px;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+.impact {
+    background: #e1edda;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    flex-wrap: wrap;
+}
+
+.stats h1 {
+    color: #245c3a;
+    font-size: 40px;
+}
+
+footer {
+    background: #245c3a;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+}
+</style>
+
+<nav>
+    <h2>🌿 {{ business_name }}</h2>
+    <div>
+        <a href="#home">หน้าแรก</a>
+        <a href="#products">สินค้า</a>
+        <a href="#about">เกี่ยวกับเรา</a>
+        <a href="#contact">ติดต่อเรา</a>
+    </div>
+</nav>
+
+<header class="hero" id="home">
+    <h1>{{ business_name }}</h1>
+    <h2>{{ tagline }}</h2>
+    <p>เลือกสินค้ารักษ์โลก เพื่ออนาคตที่ดีกว่า</p>
+    <a href="#products" class="btn">เลือกซื้อสินค้า</a>
+</header>
+
+<section id="about">
+    <h2>🌱 เกี่ยวกับเรา</h2>
+    <p>
+        GreenLoop เป็นร้านค้าสินค้ารักษ์โลก
+        ที่มุ่งเน้นการลดขยะพลาสติก
+        และส่งเสริมการใช้ผลิตภัณฑ์ที่นำกลับมาใช้ซ้ำได้
+    </p>
+</section>
+<section id="products">
+    <h2>🛍️ สินค้าของเรา</h2>
+    <div class="products">
+        {% for product in products %}
+        <div class="card">
+            <div class="emoji">{{ product.emoji }}</div>
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.price }} บาท</p>
+            <button>สนใจสินค้า</button>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+<ul>
+    <li>ลดการใช้พลาสติกแบบใช้ครั้งเดียวทิ้ง</li>
+    <li>ส่งเสริมการใช้ผลิตภัณฑ์ที่นำกลับมาใช้ซ้ำได้</li>
+    <li>สร้างความตระหนักรู้เกี่ยวกับปัญหาสิ่งแวดล้อม</li>
+<section class="impact">
+    <h2>🌍 ผลกระทบต่อสิ่งแวดล้อม</h2>
+    <div class="stats">
+        <div>
+            <h1>{{ plastic_reduced }}</h1>
+            <p>ชิ้นขยะพลาสติกที่ลดได้</p>
+        </div>
+        <div>
+            <h1>{{ happy_customers }}</h1>
+            <p>ลูกค้าที่ร่วมรักษ์โลก</p>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>📞 ติดต่อเรา</h2>
+    <p>Facebook: GreenLoop Thailand</p>
+    <p>Email: greenloop@example.com</p>
+    <p>โทร: 099-999-9999</p>
+</section>
+
+<footer>
+    <p>© 2026 GreenLoop ธุรกิจเพื่อสิ่งแวดล้อม 🌿</p>
+</footer>
+
+</body>
+</html>
