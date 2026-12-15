@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ info.name }} - เวทมนตร์แห่งการรักษ์โลก</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://googleapis.com" rel="stylesheet">
+</head>
+<body class="theme-ravenclaw">
+
+    <!-- ส่วนหัวเว็บไซต์ (Navbar) -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <h1 class="logo">🪄 {{ info.name }}</h1>
+            <nav>
+                <a href="#about">เกี่ยวกับสำนัก</a>
+                <a href="#impact">พลังรักษ์โลก</a>
+                <a href="#products">คลังไอเทม Zero Waste</a>
+                <a href="#order" class="btn-nav">ส่งนกฮูกสั่งซื้อ</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- แถบเลือกธีมสีทั้ง 4 บ้านฮอกวอตส์ -->
+    <div class="house-switcher">
+        <div class="container switcher-content">
+            <span>🎩 หมวกคัดสรรธีมสี:</span>
+            <button onclick="setHouse('theme-ravenclaw')" class="house-btn btn-ravenclaw">🦅 เรเวนคลอ (น้ำเงิน)</button>
+            <button onclick="setHouse('theme-gryffindor')" class="house-btn btn-gryffindor">🦁 กริฟฟินดอร์ (แดง)</button>
+            <button onclick="setHouse('theme-slytherin')" class="house-btn btn-slytherin">🐍 สลิธีริน (เขียว)</button>
+            <button onclick="setHouse('theme-hufflepuff')" class="house-btn btn-hufflepuff">🦡 ฮัฟเฟิลพัฟ (เหลือง)</button>
+        </div>
+    </div>
+
+    <!-- ส่วนแบนเนอร์หลัก (พื้นหลังปราสาทฮอกวอตส์ + รูปสติกเกอร์ด้านขวา) -->
+    <section class="hero" style="background-image: linear-gradient(rgba(9, 16, 38, 0.72), rgba(9, 16, 38, 0.85)), url('{{ url_for('static', filename='images/hogwarts_bg.jpg') }}');">
+        <div class="container hero-flex">
+            <div class="hero-text">
+                <span class="subtitle">✦ HOGWARTS ECO-MAGIC & SUSTAINABILITY ✦</span>
+                <h2>{{ info.slogan }}</h2>
+                <p>{{ info.mission }}</p>
+                <a href="#products" class="btn-primary">✨ เปิดคลังไอเทมรักษ์โลก</a>
+            </div>
+            <div class="hero-image">
+                <img src="{{ url_for('static', filename='images/magic_stickers.png') }}" alt="Hogwarts Magic Stickers">
+            </div>
+        </div>
+    </section>
+
+    <!-- แจ้งเตือนเมื่อมีการสั่งซื้อสำเร็จ -->
+    {% if order_message %}
+    <div class="container">
+        <div class="alert-success">
+            🦉 {{ order_message }}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- ส่วนแสดงผลกระทบเชิงบวกต่อสิ่งแวดล้อม -->
+    <section id="impact" class="impact-section">
+        <div class="container">
+            <h3 class="section-title">🌿 ผลลัพธ์เวทมนตร์สีเขียวที่ 4 บ้านสร้างร่วมกัน</h3>
+            <div class="impact-grid">
+                <div class="impact-card">
+                    <h4>{{ impact.plastic_saved_kg }} กก.</h4>
+                    <p>ขยะพลาสติกที่ถูกเสกให้หายไป</p>
+                </div>
+                <div class="impact-card">
+                    <h4>{{ impact.trees_planted }} ต้น</h4>
+                    <p>ต้นไม้ที่ปลูกคืนสู่ป่าต้องห้าม</p>
+                </div>
+                <div class="impact-card">
+                    <h4>{{ impact.carbon_reduced_kg }} กก.</h4>
+                    <p>ก๊าซคาร์บอนที่ลดลงในชั้นบรรยากาศ</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนแสดงรายการสินค้า (ดึงภาพสติกเกอร์มาโชว์ในการ์ดแต่ละใบ) -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <h3 class="section-title">🧪 คลังสินค้ารักษ์โลก (Zero Waste Items)</h3>
+            <div class="product-grid">
+                {% for item in products %}
+                <div class="product-card">
+                    <div>
+                        <span class="badge">✦ {{ item.badge }}</span>
+                        <!-- กรอบแสดงรูปภาพสินค้าที่เจาะมาจากแผ่นสติกเกอร์ -->
+                        <div class="sticker-frame" style="background-image: url('{{ url_for('static', filename='images/magic_stickers.png') }}'); background-position: {{ item.bg_pos }};"></div>
+                        <h4>{{ item.name }}</h4>
+                        <p class="desc">{{ item.description }}</p>
+                    </div>
+                    <div>
+                        <div class="eco-tag">🌱 {{ item.eco_point }}</div>
+                        <div class="price-row">
+                            <span class="price">{{ item.price }} บาท</span>
+                            <a href="#order" class="btn-buy">เลือกไอเทม</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนฟอร์มสั่งซื้อสินค้า -->
+    <section id="order" class="order-section">
+        <div class="container">
+            <div class="order-box">
+                <h3>🦉 ส่งนกฮูกสั่งซื้อสินค้า</h3>
+                <p>รายได้ 10% จากทุกคำสั่งซื้อ จะนำไปสมทบทุนโครงการปลูกป่าและอนุรักษ์ธรรมชาติ</p>
+                <form method="POST" action="/">
+                    <div class="form-group">
+                        <label>ชื่อผู้วิเศษ / ผู้สั่งซื้อ:</label>
+                        <input type="text" name="customer_name" required placeholder="กรอกชื่อ-นามสกุลของคุณ">
+                    </div>
+                    <div class="form-group">
+                        <label>เลือกไอเทมรักษ์โลก:</label>
+                        <select name="product_name" required>
+                            {% for item in products %}
+                            <option value="{{ item.name }}">{{ item.name }} ({{ item.price }} บาท)</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>จำนวน (ชิ้น):</label>
+                        <input type="number" name="quantity" value="1" min="1" max="50" required>
+                    </div>
+                    <button type="submit" class="btn-primary full-width">🪄 ยืนยันคำสั่งซื้อ</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนท้ายเว็บไซต์ -->
+    <footer id="about" class="footer">
+        <div class="container">
+            <p class="footer-logo"><strong>{{ info.name }}</strong></p>
+            <p>ผู้ก่อตั้งและพัฒนาเว็บไซต์: {{ info.founder }} (รหัสนักเรียน: {{ info.student_id }})</p>
+            <p class="small">รายวิชา การเขียนโปรแกรมภาษาคอมพิวเตอร์ | ระดับชั้น ปวช.2 สาขาวิชาเทคโนโลยีธุรกิจดิจิทัล</p>
+        </div>
+    </footer>
+
+    <!-- สคริปต์สลับสีทั้ง 4 บ้าน -->
+    <script>
+        function setHouse(houseClass) {
+            document.body.className = houseClass;
+        }
+    </script>
+
+</body>
+</html>
