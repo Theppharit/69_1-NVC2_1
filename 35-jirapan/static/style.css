@@ -1,0 +1,498 @@
+/* ตั้งค่าตัวแปรสีเริ่มต้น: บ้านเรเวนคลอ (น้ำเงินฮอกวอตส์) */
+:root, .theme-ravenclaw {
+    --bg-body: #eef2f7;
+    --bg-sec: #e2e8f0;
+    --nav-bg: #0e1a40;
+    --hero-mid: #222f5b;
+    --hero-dark: #091026;
+    --primary: #222f5b;
+    --accent: #e0a96d;
+    --border-gold: #946b2d;
+    --btn-grad-1: #c68b59;
+    --btn-grad-2: #946b2d;
+    --btn-text: #ffffff;
+    --text-main: #16213e;
+}
+
+/* ธีมบ้านกริฟฟินดอร์ (แดง-ทอง) */
+.theme-gryffindor {
+    --bg-body: #faf6f0;
+    --bg-sec: #f3eadc;
+    --nav-bg: #4a0e0e;
+    --hero-mid: #740001;
+    --hero-dark: #360505;
+    --primary: #740001;
+    --accent: #f3c64f;
+    --border-gold: #d4af37;
+    --btn-grad-1: #eeba30;
+    --btn-grad-2: #c69214;
+    --btn-text: #360505;
+    --text-main: #2b1818;
+}
+
+/* ธีมบ้านสลิธีริน (เขียวมรกต-ทอง) */
+.theme-slytherin {
+    --bg-body: #f3f1e7;
+    --bg-sec: #e6eadf;
+    --nav-bg: #0d2818;
+    --hero-mid: #1b4332;
+    --hero-dark: #081c15;
+    --primary: #1b4332;
+    --accent: #e6c27a;
+    --border-gold: #c5a059;
+    --btn-grad-1: #d4af37;
+    --btn-grad-2: #aa8024;
+    --btn-text: #081c15;
+    --text-main: #1c2822;
+}
+
+/* ธีมบ้านฮัฟเฟิลพัฟ (เหลืองทอง-ดำ) */
+.theme-hufflepuff {
+    --bg-body: #fcf9ee;
+    --bg-sec: #f5efd6;
+    --nav-bg: #1f1c18;
+    --hero-mid: #373229;
+    --hero-dark: #14120f;
+    --primary: #2b261f;
+    --accent: #ffdb00;
+    --border-gold: #ecb939;
+    --btn-grad-1: #ffdb00;
+    --btn-grad-2: #ecb939;
+    --btn-text: #14120f;
+    --text-main: #221f1a;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Prompt', sans-serif;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Navbar */
+.navbar {
+    background-color: var(--nav-bg);
+    color: #ffffff;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--border-gold);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Cinzel', 'Prompt', serif;
+    font-size: 1.45rem;
+    color: var(--accent);
+    letter-spacing: 1px;
+}
+
+.navbar nav a {
+    color: #e2e8f0;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 0.95rem;
+}
+
+.navbar nav a:hover {
+    color: var(--accent);
+}
+
+.btn-nav {
+    background-color: var(--hero-mid);
+    border: 1px solid var(--border-gold);
+    padding: 8px 16px;
+    border-radius: 6px;
+    color: #ffffff !important;
+}
+
+/* แถบปุ่มสลับธีม 4 บ้าน */
+.house-switcher {
+    background-color: var(--hero-dark);
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-gold);
+    color: #ffffff;
+    font-size: 0.9rem;
+}
+
+.switcher-content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.house-btn {
+    border: 1px solid rgba(255,255,255,0.4);
+    padding: 5px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: transform 0.2s;
+}
+
+.house-btn:hover {
+    transform: scale(1.05);
+}
+
+.btn-ravenclaw { background-color: #222f5b; color: #ffffff; border-color: #946b2d; }
+.btn-gryffindor { background-color: #740001; color: #f3c64f; border-color: #d4af37; }
+.btn-slytherin { background-color: #1b4332; color: #e6c27a; border-color: #c5a059; }
+.btn-hufflepuff { background-color: #ecb939; color: #14120f; border-color: #14120f; }
+
+/* Hero Section พร้อมภาพพื้นหลังปราสาท + โปสการ์ดสติกเกอร์ */
+.hero {
+    background-color: var(--hero-dark);
+    background-size: cover;
+    background-position: center;
+    color: #ffffff;
+    padding: 65px 20px;
+    border-bottom: 3px solid var(--border-gold);
+}
+
+.hero-flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.hero-text {
+    flex: 1;
+    min-width: 300px;
+}
+
+.subtitle {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+}
+
+.hero h2 {
+    font-size: 2.3rem;
+    margin-bottom: 16px;
+    line-height: 1.3;
+    text-shadow: 0 3px 12px rgba(0,0,0,0.9);
+}
+
+.hero p {
+    font-size: 1.1rem;
+    margin-bottom: 28px;
+    color: #f1f5f9;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+}
+
+.hero-image {
+    flex: 0 0 260px;
+    margin: 0 auto;
+}
+
+.hero-image img {
+    width: 100%;
+    border-radius: 14px;
+    border: 3px solid var(--border-gold);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+    transform: rotate(2deg);
+    transition: transform 0.3s ease;
+}
+
+.hero-image img:hover {
+    transform: rotate(0deg) scale(1.03);
+}
+
+.btn-primary {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--btn-grad-1), var(--btn-grad-2));
+    color: var(--btn-text);
+    padding: 12px 30px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    border: 1px solid #ffffff;
+    cursor: pointer;
+    font-size: 1rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+}
+
+/* Alert */
+.alert-success {
+    background-color: var(--nav-bg);
+    border: 1px solid var(--border-gold);
+    border-left: 6px solid var(--accent);
+    color: #ffffff;
+    padding: 16px 22px;
+    margin-top: 25px;
+    border-radius: 8px;
+}
+
+/* Impact Section */
+.impact-section {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 1.7rem;
+    color: var(--primary);
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.impact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+}
+
+.impact-card {
+    background: #ffffff;
+    padding: 32px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    border-top: 4px solid var(--primary);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+}
+
+.impact-card h4 {
+    font-family: 'Cinzel', 'Prompt', serif;
+    font-size: 2.2rem;
+    color: var(--primary);
+    margin-bottom: 6px;
+}
+
+/* Products Section */
+.products-section {
+    padding: 60px 0;
+    background-color: var(--bg-sec);
+    border-top: 1px solid var(--border-gold);
+    border-bottom: 1px solid var(--border-gold);
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 22px;
+}
+
+.product-card {
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 10px;
+    border: 1px solid var(--border-gold);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.badge {
+    display: inline-block;
+    background-color: var(--nav-bg);
+    color: var(--accent);
+    border: 1px solid var(--border-gold);
+    font-size: 0.75rem;
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+}
+
+/* กรอบรูปสินค้าวงกลมที่ดึงภาพมาจากสติกเกอร์ */
+.sticker-frame {
+    width: 115px;
+    height: 115px;
+    margin: 5px auto 15px;
+    border-radius: 50%;
+    border: 3px solid var(--border-gold);
+    background-color: #f8f5ec;
+    background-size: 520px auto;
+    background-repeat: no-repeat;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+}
+
+.product-card h4 {
+    font-size: 1.15rem;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.desc {
+    font-size: 0.88rem;
+    color: #475569;
+    margin-bottom: 15px;
+}
+
+.eco-tag {
+    background-color: #ecfdf5;
+    border-left: 3px solid #10b981;
+    color: #065f46;
+    font-size: 0.8rem;
+    padding: 8px 10px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px dashed var(--border-gold);
+    padding-top: 15px;
+}
+
+.price {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.btn-buy {
+    background-color: var(--primary);
+    color: #ffffff;
+    border: 1px solid var(--border-gold);
+    text-decoration: none;
+    padding: 6px 16px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+}
+
+/* Order Section */
+.order-section {
+    padding: 65px 0;
+}
+
+.order-box {
+    max-width: 560px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 38px;
+    border-radius: 12px;
+    border: 2px solid var(--border-gold);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.order-box h3 {
+    color: var(--primary);
+    font-size: 1.5rem;
+    margin-bottom: 6px;
+}
+
+.order-box p {
+    color: #64748b;
+    font-size: 0.9rem;
+    margin-bottom: 22px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 11px;
+    background-color: #f8fafc;
+    border: 1px solid #94a3b8;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.full-width {
+    width: 100%;
+    margin-top: 12px;
+}
+
+/* Footer */
+.footer {
+    background-color: var(--hero-dark);
+    color: #cbd5e1;
+    text-align: center;
+    padding: 35px 20px;
+    border-top: 3px solid var(--border-gold);
+}
+
+.footer-logo {
+    font-family: 'Cinzel', 'Prompt', serif;
+    font-size: 1.2rem;
+    color: var(--accent);
+}
+
+.footer p {
+    margin-bottom: 6px;
+}
+
+.footer .small {
+    font-size: 0.85rem;
+    opacity: 0.75;
+}
+/* เอฟเฟกต์อิโมจิเวทมนตร์ลอยขึ้นเมื่อสัมผัส */
+.magic-particle {
+    position: absolute;
+    pointer-events: none;
+    font-size: 1.4rem;
+    z-index: 9999;
+    user-select: none;
+    animation: floatMagic 1s ease-out forwards;
+}
+
+@keyframes floatMagic {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(0.7) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(-25px) scale(1.2) rotate(15deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-55px) scale(0.8) rotate(-15deg);
+    }
+}
+
+/* เพิ่มเอฟเฟกต์เรืองแสงเบาๆ เมื่อเมาส์ชี้ที่ไอคอนและโลโก้ */
+.logo:hover, .sticker-frame:hover {
+    filter: drop-shadow(0 0 8px var(--accent));
+    cursor: pointer;
+}
