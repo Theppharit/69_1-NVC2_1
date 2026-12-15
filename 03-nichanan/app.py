@@ -1,0 +1,72 @@
+from flask import Flask, render_template
+
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    # ตัวแปรข้อมูลทั่วไปของธุรกิจ
+    brand_info = {
+        "name": "EcoLoop Store",
+        "tagline": "เปลี่ยนทุกการใช้จ่าย ให้กลายเป็นโลกที่ยั่งยืน",
+        "description": "ร้านค้าออนไลน์รวบรวมสินค้าทดแทนพลาสติกและของใช้ Zero Waste ที่ย่อยสลายได้ 100% ทุกคำสั่งซื้อช่วยลดขยะพลาสติกและสมทบทุนปลูกป่าชุมชน",
+        "founder": "นางสาว ณิชานันท์ จันทรศิริ",
+        "contact_email": "contact@ecoloop-green.com"
+    }
+
+    # ตัวแปรสถิติผลกระทบเชิงบวกต่อสิ่งแวดล้อม (Impact Metrics)
+    eco_impact = {
+        "plastic_reduced_kg": 1450,
+        "trees_planted": 320,
+        "happy_customers": 890
+    }
+
+    # ตัวแปรรายการสินค้า (List of Dictionaries)
+    products = [
+        {
+            "id": 1,
+            "name": "แปรงสีฟันไม้ไผ่ธรรมชาติ",
+            "category": "ของใช้ส่วนตัว",
+            "price": 89,
+            "eco_point": 15,
+            "detail": "ด้ามทำจากไม้ไผ่ออร์แกนิก ขนแปรงนุ่ม ย่อยสลายได้ตามธรรมชาติ",
+            "badge": "ขายดี"
+        },
+        {
+            "id": 2,
+            "name": "ชุดช้อนส้อมพกพาจากฟางข้าวสาลี",
+            "category": "อุปกรณ์ทานอาหาร",
+            "price": 129,
+            "eco_point": 25,
+            "detail": "น้ำหนักเบา ทนความร้อน พกพาสะดวก ลดการใช้ช้อนส้อมพลาสติกแบบใช้แล้วทิ้ง",
+            "badge": "แนะนำ"
+        },
+        {
+            "id": 3,
+            "name": "ถุงผ้าฝ้ายดิบออร์แกนิก (ขนาดใหญ่)",
+            "category": "กระเป๋าและบรรจุภัณฑ์",
+            "price": 159,
+            "eco_point": 30,
+            "detail": "ผ้าฝ้ายไม่ฟอกสี ทนทาน ซักทำความสะอาดได้ รับน้ำหนักได้สูงสุด 10 กก.",
+            "badge": "รักษ์โลก 100%"
+        },
+        {
+            "id": 4,
+            "name": "หลอดสเตนเลสพร้อมแปรงล้าง",
+            "category": "อุปกรณ์ทานอาหาร",
+            "price": 99,
+            "eco_point": 20,
+            "detail": "เกรดอาหาร (Food Grade 304) ไม่เป็นสนิม ใช้ซ้ำได้ตลอดอายุการใช้งาน",
+            "badge": "ยอดนิยม"
+        }
+    ]
+
+    # ส่งตัวแปรทั้งหมดไปแสดงผลที่ไฟล์ index.html
+    return render_template(
+        'index.html',
+        brand=brand_info,
+        impact=eco_impact,
+        products=products
+    )
+
+if __name__ == '__main__':
+    app.run(debug=True)
