@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RePlate Cafe - Save Food, Save Earth</title>
+    <!-- ฟอนต์ภาษาไทย Prompt จาก Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2D6A4F;
+            --primary-dark: #1B4332;
+            --secondary: #52B788;
+            --accent: #F4A261;
+            --bg-cream: #F8F9F4;
+            --text-dark: #2B2D42;
+            --text-muted: #6C757D;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .cart-btn {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: background 0.2s;
+        }
+
+        .cart-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: var(--white);
+            padding: 4.5rem 1.5rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.15);
+            padding: 0.35rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: var(--text-dark);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+
+        .btn-accent:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Impact Dashboard */
+        .impact-section {
+            max-width: 1000px;
+            margin: -2.5rem auto 3rem;
+            padding: 0 1.5rem;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .impact-card {
+            background: var(--white);
+            padding: 1.8rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+            border-bottom: 4px solid var(--secondary);
+        }
+
+        .impact-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .impact-label {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 0.3rem;
+        }
+
+        /* Section General */
+        .section {
+            max-width: 1100px;
+            margin: 4rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary-dark);
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+        }
+
+        /* Menu Filter & Grid */
+        .filter-group {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--white);
+            border: 1px solid #DDD;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .menu-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .menu-banner {
+            height: 140px;
+            background: #E9F5EE;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            position: relative;
+        }
+
+        .category-tag {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--white);
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+        }
+
+        .menu-body {
+            padding: 1.4rem;
+        }
+
+        .menu-body h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .menu-body p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .eco-note {
+            font-size: 0.8rem;
+            color: var(--primary);
+            background: #E9F5EE;
+            padding: 0.3rem 0.6rem;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .menu-footer {
+            padding: 0 1.4rem 1.4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .add-btn {
+            background: var(--secondary);
+            color: var(--white);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .add-btn:hover {
+            background: var(--primary);
+        }
+
+        /* How It Works */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .step-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+
+        .step-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Partner Form */
+        .partner-box {
+            background: var(--primary-dark);
+            color: var(--white);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .partner-form {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .partner-form input, .partner-form select {
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .partner-form button {
+            background: var(--accent);
+            color: var(--text-dark);
+            border: none;
+            padding: 0.85rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #143124;
+            color: rgba(255,255,255,0.8);
+            text-align: center;
+            padding: 2rem 1.5rem;
+            margin-top: 4rem;
+            font-size: 0.9rem;
+        }
+
+        /* Modal ตะกร้าสินค้า */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal.open {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            width: 100%;
+            max-width: 450px;
+            border-radius: 16px;
+            padding: 1.5rem;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #EEE;
+            padding-bottom: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid #F2F2F2;
+        }
+
+        .cart-summary {
+            background: #E9F5EE;
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 0.85rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .checkout-btn:disabled {
+            background: #CCC;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ส่วนหัวเว็บไซต์ -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">🌱 <span id="cafe-name">RePlate Cafe</span></a>
+            <nav class="nav-links">
+                <a href="#menu">เมนูรักษ์โลก</a>
+                <a href="#how-it-works">แนวคิดธุรกิจ</a>
+                <a href="#partner">ร่วมเป็นพาร์ทเนอร์</a>
+                <button class="cart-btn" onclick="toggleCart()">
+                    🛒 ตะกร้า (<span id="cart-count">0</span>)
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- แบนเนอร์หลัก -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="badge" id="cafe-slogan">Save Food, Save Earth</span>
+            <h1>เปลี่ยนวัตถุดิบส่วนเกิน ให้กลายเป็นมื้ออร่อยที่ยั่งยืน</h1>
+            <p>ทุกจานที่คุณสั่งช่วยลดขยะอาหารจากฟาร์มและซูเปอร์มาร์เก็ต ในราคาที่เข้าถึงได้ พร้อมสร้างผลกระทบเชิงบวกให้โลกใบนี้</p>
+            <a href="#menu" class="btn-accent">ดูเมนูอาหารวันนี้</a>
+        </div>
+    </section>
+
+    <!-- แดชบอร์ดผลกระทบสิ่งแวดล้อม -->
+    <section class="impact-section">
+        <div class="impact-grid">
+            <div class="impact-card">
+                <div class="impact-number"><span id="stat-food">1,250</span> กก.</div>
+                <div class="impact-label">ปริมาณอาหารที่ช่วยกอบกู้ไว้</div>
+            </div>
+            <div class="impact-card">
+                <div class="impact-number"><span id="stat-customers">850</span> คน</div>
+                <div class="impact-label">ลูกค้าที่ร่วมสร้างการเปลี่ยนแปลง</div>
+            </div>
+            <div class="impact-card">
+                <div class="impact-number"><span id="stat-co2">320</span> กก.</div>
+                <div class="impact-label">ลดการปล่อยก๊าซ CO₂</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนแสดงเมนูอาหาร -->
+    <section id="menu" class="section">
+        <div class="section-title">
+            <h2>เมนูรักษ์โลกประจำวัน</h2>
+            <p>ปรุงสดใหม่จากวัตถุดิบคุณภาพดีที่คัดสรรเพื่อลดการสูญเสียอาหาร</p>
+        </div>
+
+        <div class="filter-group">
+            <button class="filter-btn active" onclick="filterMenu('ทั้งหมด', this)">ทั้งหมด</button>
+            <button class="filter-btn" onclick="filterMenu('อาหารจานเดียว', this)">อาหารจานเดียว</button>
+            <button class="filter-btn" onclick="filterMenu('สุขภาพ', this)">สุขภาพ</button>
+            <button class="filter-btn" onclick="filterMenu('เครื่องดื่ม', this)">เครื่องดื่ม</button>
+        </div>
+
+        <div class="menu-grid" id="menu-container">
+            <!-- รายการเมนูจะถูกสร้างด้วย JavaScript -->
+        </div>
+    </section>
+
+    <!-- โมเดลธุรกิจ 3 ขั้นตอน -->
+    <section id="how-it-works" class="section">
+        <div class="section-title">
+            <h2>โมเดลธุรกิจเพื่อความยั่งยืน</h2>
+            <p>เราเชื่อมโยงผู้ผลิตอาหารเข้ากับผู้บริโภคอย่างรับผิดชอบ</p>
+        </div>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-icon">🚜</div>
+                <h3>1. รับซื้อวัตถุดิบส่วนเกิน</h3>
+                <p>รับซื้อผักและผลไม้รูปทรงไม่สวยตามมาตรฐานห้าง แต่สดใหม่และคุณค่าทางอาหารครบถ้วนจากเกษตรกรในราคายุติธรรม</p>
+            </div>
+            <div class="step-card">
+                <div class="step-icon">👨‍🍳</div>
+                <h3>2. สร้างสรรค์เมนู Zero-Waste</h3>
+                <p>เชฟออกแบบเมนูประจำวันตามวัตถุดิบที่มี และแปรรูปเศษผักผลไม้เป็นน้ำซุปหรือปุ๋ยหมัก 100%</p>
+            </div>
+            <div class="step-card">
+                <div class="step-icon">🌍</div>
+                <h3>3. ส่งต่อความอร่อยในราคาคุ้มค่า</h3>
+                <p>ลูกค้าได้ทานอาหารคุณภาพดีในราคาย่อมเยา พร้อมเห็นสถิติการลดขยะอาหารของตนเองทันที</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ฟอร์มรับสมัครพาร์ทเนอร์ -->
+    <section id="partner" class="section">
+        <div class="partner-box">
+            <div>
+                <h2>ร่วมเป็นพาร์ทเนอร์ลดขยะอาหารกับเรา</h2>
+                <p style="margin-top: 0.8rem; opacity: 0.9;">
+                    หากคุณเป็นเกษตรกร ร้านเบเกอรี่ หรือซูเปอร์มาร์เก็ตที่มีวัตถุดิบส่วนเกินคุณภาพดี มาร่วมเปลี่ยนความสูญเสียให้เป็นรายได้และคุณค่าทางสังคมด้วยกัน
+                </p>
+            </div>
+            <form class="partner-form" onsubmit="submitPartner(event)">
+                <input type="text" id="partner-name" placeholder="ชื่อร้านค้า / ฟาร์ม / บริษัท" required>
+                <select id="partner-type" required>
+                    <option value="">เลือกประเภทพาร์ทเนอร์</option>
+                    <option value="farm">เกษตรกร / สวนผักผลไม้</option>
+                    <option value="store">ซูเปอร์มาร์เก็ต / ร้านค้าปลีก</option>
+                    <option value="bakery">ร้านเบเกอรี่ / คาเฟ่</option>
+                </select>
+                <input type="tel" id="partner-phone" placeholder="เบอร์โทรศัพท์ติดต่อ" required>
+                <button type="submit">ส่งข้อมูลเข้าร่วมโครงการ</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ส่วนท้ายเว็บไซต์ -->
+    <footer>
+        <p><strong id="footer-name">RePlate Cafe</strong> — <span id="footer-slogan">Save Food, Save Earth</span></p>
+        <p style="margin-top: 0.4rem;">📍 <span id="footer-address">กรุงเทพมหานคร</span> | 📞 <span id="footer-phone">02-123-4567</span></p>
+    </footer>
+
+    <!-- Modal ตะกร้าสินค้า -->
+    <div class="modal" id="cart-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>ตะกร้าอาหารรักษ์โลก</h3>
+                <button class="close-btn" onclick="toggleCart()">&times;</button>
+            </div>
+            <div id="cart-items">
+                <p style="text-align:center; color:#888; padding:1.5rem 0;">ยังไม่มีรายการในตะกร้า</p>
+            </div>
+            <div class="cart-summary" id="cart-summary" style="display:none;">
+                <p><strong>ยอดรวมทั้งหมด:</strong> <span id="total-price">0</span> บาท</p>
+                <p style="color: var(--primary); margin-top: 0.3rem;">
+                    🌱 ออเดอร์นี้ช่วยลดขยะอาหาร <strong><span id="order-food-saved">0</span> กก.</strong> และลด CO₂ <strong><span id="order-co2-saved">0</span> กก.</strong>
+                </p>
+            </div>
+            <button class="checkout-btn" id="checkout-btn" onclick="checkout()" disabled>ยืนยันการสั่งซื้อ</button>
+        </div>
+    </div>
+
+    <script>
+        // 1. ข้อมูลร้านอาหาร (นำมาจากโครงสร้างข้อมูลของคุณ)
+        const cafe = {
+            name: "RePlate Cafe",
+            slogan: "Save Food, Save Earth",
+            address: "กรุงเทพมหานคร",
+            phone: "02-123-4567"
+        };
+
+        // 2. รายการเมนูอาหาร + ข้อมูลเสริมสำหรับแสดงผลบนเว็บ
+        const menus = [
+            {
+                id: 1,
+                name: "ข้าวผัดผักรักษ์โลก",
+                price: 49,
+                category: "อาหารจานเดียว",
+                description: "ผักสดจากวัตถุดิบส่วนเกิน ปรุงรสกลมกล่อมด้วยซอสโฮมเมด",
+                icon: "🍛",
+                foodSavedKg: 0.45,
+                co2SavedKg: 0.12
+            },
+            {
+                id: 2,
+                name: "สลัดผักสด",
+                price: 59,
+                category: "สุขภาพ",
+                description: "ผักสดคุณภาพดี คัดสรรจากฟาร์มเครือข่าย พร้อมน้ำสลัดงาคั่ว",
+                icon: "🥗",
+                foodSavedKg: 0.35,
+                co2SavedKg: 0.09
+            },
+            {
+                id: 3,
+                name: "สมูทตี้ผลไม้",
+                price: 39,
+                category: "เครื่องดื่ม",
+                description: "ผลไม้สุกพร้อมรับประทาน ปั่นสดใหม่ไม่เติมน้ำตาล",
+                icon: "🥤",
+                foodSavedKg: 0.30,
+                co2SavedKg: 0.08
+            }
+        ];
+
+        // 3. ข้อมูลผลกระทบต่อสิ่งแวดล้อม
+        let impact = {
+            food_saved: 1250,
+            customers: 850,
+            co2_saved: 320
+        };
+
+        let cart = [];
+
+        // แสดงผลข้อมูลร้านและสถิติเริ่มต้น
+        function initPage() {
+            document.getElementById("cafe-name").textContent = cafe.name;
+            document.getElementById("cafe-slogan").textContent = cafe.slogan;
+            document.getElementById("footer-name").textContent = cafe.name;
+            document.getElementById("footer-slogan").textContent = cafe.slogan;
+            document.getElementById("footer-address").textContent = cafe.address;
+            document.getElementById("footer-phone").textContent = cafe.phone;
+
+            updateImpactUI();
+            renderMenu("ทั้งหมด");
+        }
+
+        function updateImpactUI() {
+            document.getElementById("stat-food").textContent = impact.food_saved.toLocaleString("th-TH", { maximumFractionDigits: 1 });
+            document.getElementById("stat-customers").textContent = impact.customers.toLocaleString("th-TH");
+            document.getElementById("stat-co2").textContent = impact.co2_saved.toLocaleString("th-TH", { maximumFractionDigits: 1 });
+        }
+
+        // แสดงรายการเมนูอาหารตามหมวดหมู่
+        function renderMenu(category) {
+            const container = document.getElementById("menu-container");
+            const filtered = category === "ทั้งหมด" ? menus : menus.filter(m => m.category === category);
+
+            container.innerHTML = filtered.map(item => `
+                <div class="menu-card">
+                    <div>
+                        <div class="menu-banner">
+                            ${item.icon}
+                            <span class="category-tag">${item.category}</span>
+                        </div>
+                        <div class="menu-body">
+                            <h3>${item.name}</h3>
+                            <p>${item.description}</p>
+                            <span class="eco-note">🌱 ลดขยะอาหาร ${item.foodSavedKg} กก. / จาน</span>
+                        </div>
+                    </div>
+                    <div class="menu-footer">
+                        <span class="price">${item.price} ฿</span>
+                        <button class="add-btn" onclick="addToCart(${item.id})">+ ใส่ตะกร้า</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function filterMenu(category, btn) {
+            document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            renderMenu(category);
+        }
+
+        // จัดการตะกร้าสินค้า
+        function addToCart(id) {
+            const menu = menus.find(m => m.id === id);
+            const existing = cart.find(c => c.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...menu, qty: 1 });
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(c => c.id !== id);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById("cart-count").textContent = totalCount;
+
+            const cartItemsEl = document.getElementById("cart-items");
+            const summaryEl = document.getElementById("cart-summary");
+            const checkoutBtn = document.getElementById("checkout-btn");
+
+            if (cart.length === 0) {
+                cartItemsEl.innerHTML = `<p style="text-align:center; color:#888; padding:1.5rem 0;">ยังไม่มีรายการในตะกร้า</p>`;
+                summaryEl.style.display = "none";
+                checkoutBtn.disabled = true;
+                return;
+            }
+
+            let totalPrice = 0;
+            let totalFoodSaved = 0;
+            let totalCo2Saved = 0;
+
+            cartItemsEl.innerHTML = cart.map(item => {
+                totalPrice += item.price * item.qty;
+                totalFoodSaved += item.foodSavedKg * item.qty;
+                totalCo2Saved += item.co2SavedKg * item.qty;
+
+                return `
+                    <div class="cart-item">
+                        <div>
+                            <strong>${item.name}</strong> x ${item.qty}
+                            <div style="font-size:0.85rem; color:#666;">${item.price * item.qty} บาท</div>
+                        </div>
+                        <button onclick="removeFromCart(${item.id})" style="background:none; border:none; color:#D9534F; cursor:pointer;">ลบ</button>
+                    </div>
+                `;
+            }).join("");
+
+            document.getElementById("total-price").textContent = totalPrice;
+            document.getElementById("order-food-saved").textContent = totalFoodSaved.toFixed(2);
+            document.getElementById("order-co2-saved").textContent = totalCo2Saved.toFixed(2);
+
+            summaryEl.style.display = "block";
+            checkoutBtn.disabled = false;
+        }
+
+        function toggleCart() {
+            document.getElementById("cart-modal").classList.toggle("open");
+        }
+
+        // ยืนยันการสั่งซื้อและอัปเดตสถิติสิ่งแวดล้อมแบบเรียลไทม์
+        function checkout() {
+            const addedFood = cart.reduce((sum, item) => sum + (item.foodSavedKg * item.qty), 0);
+            const addedCo2 = cart.reduce((sum, item) => sum + (item.co2SavedKg * item.qty), 0);
+
+            impact.food_saved += addedFood;
+            impact.co2_saved += addedCo2;
+            impact.customers += 1;
+
+            updateImpactUI();
+            cart = [];
+            updateCartUI();
+            toggleCart();
+
+            alert(`ขอบคุณที่ร่วมรักษ์โลกกับ ${cafe.name}!\nคุณช่วยลดขยะอาหารได้ ${addedFood.toFixed(2)} กก. และลด CO₂ ได้ ${addedCo2.toFixed(2)} กก.`);
+        }
+
+        // ส่งฟอร์มสมัครพาร์ทเนอร์
+        function submitPartner(event) {
+            event.preventDefault();
+            const partnerName = document.getElementById("partner-name").value;
+            alert(`ขอบคุณ "${partnerName}" ที่สนใจร่วมเป็นพาร์ทเนอร์กับ ${cafe.name} เจ้าหน้าที่จะติดต่อกลับโดยเร็วที่สุดครับ`);
+            event.target.reset();
+        }
+
+        // เริ่มทำงานเมื่อโหลดหน้าเว็บ
+        initPage();
+    </script>
+</body>
+</html>
