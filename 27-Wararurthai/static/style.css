@@ -1,0 +1,115 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Prompt', sans-serif;
+}
+
+body {
+    background-color: #F5F2E8;
+    color: #344B3C;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #244B38;
+    color: #FFFEFA;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+}
+
+.navbar a {
+    color: #DCEBDD;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 0.95rem;
+}
+
+.navbar a:hover {
+    color: #A8C3A0;
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(135deg, #527A60, #789C80);
+    color: #FFFEFA;
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.pill {
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+}
+
+.hero h2 {
+    font-size: 2.2rem;
+    margin: 15px 0;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: 0 auto 25px;
+    color: #F5F2E8;
+}
+
+.btn-primary {
+    display: inline-block;
+    background-color: #FFFEFA;
+    color: #244B38;
+    padding: 12px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Impact Section */
+.impact-section {
+    padding: 50px 0;
+    background-color: #FFFEFA;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 1.6rem;
+    color: #244B38;
+    margin-bottom: 30px;
+}
+
+.impact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.impact-card {
+    background-color: #DCEBDD;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    border-bottom: 4px solid #527A60;
+}
