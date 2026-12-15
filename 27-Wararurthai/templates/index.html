@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ brand.name }} - ธุรกิจเพื่อสิ่งแวดล้อม</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- ส่วนหัวเว็บไซต์ (Navbar) -->
+    <header class="navbar">
+        <div class="container nav-flex">
+            <h1 class="logo">🌱 {{ brand.name }}</h1>
+            <nav>
+                <a href="#about">เกี่ยวกับเรา</a>
+                <a href="#impact">ผลลัพธ์สิ่งแวดล้อม</a>
+                <a href="#products">สินค้ารักษ์โลก</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ส่วนแบนเนอร์หลัก (Hero Section) -->
+    <section id="about" class="hero">
+        <div class="container">
+            <span class="pill">Zero Waste & Sustainable Business</span>
+            <h2>{{ brand.tagline }}</h2>
+            <p>{{ brand.description }}</p>
+            <a href="#products" class="btn-primary">เลือกซื้อสินค้ารักษ์โลก</a>
+        </div>
+    </section>
+
+    <!-- ส่วนแสดงสถิติผลกระทบต่อสิ่งแวดล้อม (เรียกใช้ตัวแปร impact) -->
+    <section id="impact" class="impact-section">
+        <div class="container">
+            <h3 class="section-title">ผลลัพธ์เชิงบวกที่เราสร้างร่วมกัน</h3>
+            <div class="impact-grid">
+                <div class="impact-card">
+                    <h4>{{ impact.plastic_reduced_kg }} กก.</h4>
+                    <p>ปริมาณขยะพลาสติกที่ลดได้</p>
+                </div>
+                <div class="impact-card">
+                    <h4>{{ impact.trees_planted }} ต้น</h4>
+                    <p>ต้นไม้ที่ปลูกคืนสู่ธรรมชาติ</p>
+                </div>
+                <div class="impact-card">
+                    <h4>{{ impact.happy_customers }} คน</h4>
+                    <p>ลูกค้าที่ร่วมเปลี่ยนโลกกับเรา</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนแสดงรายการสินค้า (วนลูปเรียกใช้ตัวแปร products) -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <h3 class="section-title">สินค้ารักษ์โลกแนะนำ</h3>
+            <div class="product-grid">
+                {% for item in products %}
+                <div class="product-card">
+                    <span class="badge">{{ item.badge }}</span>
+                    <p class="category">{{ item.category }}</p>
+                    <h4>{{ item.name }}</h4>
+                    <p class="detail">{{ item.detail }}</p>
+                    <div class="product-footer">
+                        <span class="price">{{ item.price }} บาท</span>
+                        <span class="points">+{{ item.eco_point }} แต้มรักษ์โลก</span>
+                    </div>
+                    <button class="btn-buy">สั่งซื้อสินค้า</button>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนท้ายเว็บไซต์ (Footer) -->
+    <footer>
+        <div class="container">
+            <p>© 2026 {{ brand.name }} | ก่อตั้งโดย {{ brand.founder }}</p>
+            <p>ติดต่อสอบถาม: {{ brand.contact_email }}</p>
+        </div>
+    </footer>
+
+</body>
+</html>
