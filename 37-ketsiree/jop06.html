@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Green Earth Shop | ร้านค้ารักษ์โลก</title>
+
+<style>
+
+from flask import Flask, render_template_string
+
+app = Flask(__name__)
+
+# ข้อมูลร้านค้า
+shop_name = "GREEN MARKET"
+slogan = "ช้อปสินค้าเพื่อโลกที่ดีกว่า"
+
+# ข้อมูลสินค้าจากตัวแปร Python
+products = [
+    {
+        "name": "ถุงผ้ารักษ์โลก",
+        "price": 99,
+        "description": "ถุงผ้าใช้ซ้ำ ลดการใช้ถุงพลาสติก",
+        "image": "https://images.unsplash.com/photo-1597481499750-3e6b22637e12"
+    },
+    {
+        "name": "แก้วน้ำสเตนเลส",
+        "price": 159,
+        "description": "แก้วน้ำพกพา ใช้งานได้ทุกวัน",
+        "image": "https://images.unsplash.com/photo-1602143407151-7111542de6e8"
+    },
+    {
+        "name": "หลอดไม้ไผ่",
+        "price": 49,
+        "description": "ทางเลือกแทนหลอดพลาสติก",
+        "image": "https://images.unsplash.com/photo-1558642452-9d2a7deb7f62"
+    },
+    {
+        "name": "สบู่สมุนไพร",
+        "price": 69,
+        "description": "สบู่จากส่วนผสมธรรมชาติ",
+        "image": "https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec"
+    },
+    {
+        "name": "กล่องข้าวรักษ์โลก",
+        "price": 129,
+        "description": "กล่องอาหารสำหรับใช้ซ้ำ",
+        "image": "https://images.unsplash.com/photo-1490645935967-10de6ba17061"
+    },
+    {
+        "name": "แปรงสีฟันไม้ไผ่",
+        "price": 59,
+        "description": "ลดการใช้พลาสติกในชีวิตประจำวัน",
+        "image": "https://images.unsplash.com/photo-1609840114035-3c981b782dfe"
+    }
+]
+
+# HTML และ CSS อยู่ในไฟล์เดียวกัน
+html = """
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>{{ shop_name }}</title>
+
+<style>
+
+/* CSS ตกแต่งเว็บไซต์ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f7f8f2;
+    color: #294936;
+}
+
+/* เมนูด้านบน */
+header {
+    background: #245c3a;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+nav a:hover {
+    color: #b8d99a;
+}
+
+/* หน้าแรก */
+.hero {
+    min-height: 430px;
+    background:
+    linear-gradient(rgba(20,60,35,.7),rgba(20,60,35,.7)),
+    url("https://images.unsplash.com/photo-1542601906990-b4d3fb778b09")
+    center/cover;
+
+    display: flex;
+    align-items: center;
+    padding: 60px 10%;
+    color: white;
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin: 20px 0;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: #b4d68b;
+    color: #245c3a;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+/* สินค้า */
+.products {
+    padding: 65px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+    margin: 15px 0;
+}
+
+.section-title p {
+    color: #777;
+}
+
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(0,0,0,.08);
+    transition: .3s;
+}
+
+.product-card:hover {
+    transform: translateY(-7px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.product-info {
+    padding: 22px;
+}
+
+.product-info h3 {
+    margin-bottom: 12px;
+}
+
+.product-info p {
+    color: #777;
+    line-height: 1.6;
+    min-height: 48px;
+}
+
+.product-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.product-bottom strong {
+    color: #39834d;
+    font-size: 22px;
+}
+
+button {
+    background: #347a48;
+    color: white;
+    border: none;
+    padding: 11px 17px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #245c3a;
+}
+
+/* เกี่ยวกับร้าน */
+.about {
+    background: #e5efdc;
+    padding: 70px 12%;
+    text-align: center;
+    line-height: 2;
+}
+
+.about h2 {
+    margin-bottom: 15px;
+}
+
+/* จุดเด่น */
+.benefits {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.benefit-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.benefit-container div {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+}
+
+.benefit-container span {
+    font-size: 40px;
+}
+
+/* ติดต่อ */
+footer {
+    background: #245c3a;
+    color: white;
+    text-align: center;
+    padding: 40px;
+    line-height: 2;
+}
+
+/* รองรับมือถือ */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 5px;
+    }
+
+    .product-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .benefit-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ส่วนหัว -->
+<header>
+    <div class="logo">🌿 {{ shop_name }}</div>
+
+    <nav>
+        <a href="#home">หน้าแรก</a>
+        <a href="#products">สินค้า</a>
+        <a href="#about">เกี่ยวกับเรา</a>
+        <a href="#contact">ติดต่อ</a>
+    </nav>
+</header>
+
+<!-- หน้าแรก -->
+<section class="hero" id="home">
+    <div>
+        <h1>{{ slogan }}</h1>
+        <p>เลือกสินค้ารักษ์โลก เพื่อสิ่งแวดล้อมที่ยั่งยืน</p>
+        <a href="#products" class="btn">เลือกชมสินค้า →</a>
+    </div>
+</section>
+
+<!-- รายการสินค้า -->
+<section class="products" id="products">
+
+    <div class="section-title">
+        <h2>สินค้าแนะนำ 🌱</h2>
+        <p>ผลิตภัณฑ์ที่เป็นมิตรต่อสิ่งแวดล้อม</p>
+    </div>
+
+    <div class="product-container">
+
+        {% for product in products %}
+
+        <div class="product-card">
+
+            <img src="{{ product.image }}"
+                 alt="{{ product.name }}">
+
+            <div class="product-info">
+
+                <h3>{{ product.name }}</h3>
+
+                <p>{{ product.description }}</p>
+
+                <div class="product-bottom">
+
+                    <strong>฿{{ product.price }}</strong>
+
+                    <button type="button">เลือกสินค้า</button>
+
+                </div>
+
+            </div>
+        </div>
+
+        {% endfor %}
+
+    </div>
+</section>
+
+<!-- เกี่ยวกับเรา -->
+<section class="about" id="about">
+    <h2>เกี่ยวกับ Green Market</h2>
+
+    <p>
+        {{ shop_name }} คือร้านจำหน่ายสินค้ารักษ์โลก
+        ที่มุ่งเน้นการลดขยะพลาสติก
+        ส่งเสริมการใช้ทรัพยากรอย่างคุ้มค่า
+        และสนับสนุนการใช้สินค้าแบบหมุนเวียน
+        เพื่อสร้างสิ่งแวดล้อมที่ดีขึ้น
+    </p>
+</section>
+
+<!-- จุดเด่น -->
+<section class="benefits">
+    <h2>ทำไมต้องเลือกเรา?</h2>
+
+    <div class="benefit-container">
+
+        <div>
+            <span>🌱</span>
+            <h3>เป็นมิตรต่อโลก</h3>
+            <p>เลือกใช้ผลิตภัณฑ์รักษ์โลก</p>
+        </div>
+
+        <div>
+            <span>♻️</span>
+            <h3>ลดขยะพลาสติก</h3>
+            <p>สนับสนุนการใช้ซ้ำ</p>
+        </div>
+
+        <div>
+            <span>💚</span>
+            <h3>ใส่ใจสิ่งแวดล้อม</h3>
+            <p>ร่วมสร้างโลกให้น่าอยู่</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ส่วนท้าย -->
+<footer id="contact">
+    <h2>🌿 {{ shop_name }}</h2>
+    <p>ช้อปสินค้าเพื่อโลกที่ดีกว่า</p>
+    <p>Facebook: Green Market</p>
+    <p>Email: greenmarket@gmail.com</p>
+    <p>© 2026 Green Market</p>
+</footer>
+
+</body>
+</html>
+"""
+
+@app.route("/")
+def home():
+    return render_template_string(
+        html,
+        shop_name=shop_name,
+        slogan=slogan,
+        products=products
+    )
+
+if __name__ == "__main__":
+    app.run(debug=True)
