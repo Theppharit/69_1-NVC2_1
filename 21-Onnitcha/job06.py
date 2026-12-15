@@ -164,7 +164,7 @@ def index():
         web_name="Onnitcha",
         slogan="เรียนรู้โปรแกรมจากศูนย์",
         courses=courses,
-        email="xrnichchabuyyxm@gmail.com"
+        email="xrnichchabuyyxm986@gmail.com"
     )
 
 if __name__ == "__main__":
