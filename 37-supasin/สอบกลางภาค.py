@@ -11,7 +11,7 @@ app = Flask(__name__)
 student_name = "ศุภสิน รื่นนุสาร"
 print("=== โปรแกรมโดย:", student_name, "===")  
 
-    
+
 def info(**detail):
     shop = {}
     shop["name"] = detail["name"]
@@ -72,7 +72,7 @@ customers = 850
 bags_saved = calculate_impact(customers, 15)      # ลูกค้า 850 คน คนละ 15 ใบ
 straws_saved = calculate_impact(customers, 30)    # คนละ 30 หลอด
 cups_saved = calculate_impact(customers, 20)      # คนละ 20 แก้ว
-
+    
 impacts = [
     {"title": "ลูกค้าที่ร่วมรักษ์โลก", "number": customers, "unit": "คน"},
     {"title": "ถุงพลาสติกที่ลดได้", "number": bags_saved, "unit": "ใบ"},

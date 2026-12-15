@@ -15,7 +15,7 @@ business_info = {
 eco_impact = {
     "plastic_saved_kg": 1450,
     "trees_planted": 320,
-    "carbon_reduced_kg": 2890
+    "carbon_reduced_kg": 2895
 }
 
 # 3. ตัวแปรรายการสินค้ารักษ์โลกธีมเวทมนตร์ (7 รายการ)
