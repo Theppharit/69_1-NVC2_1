@@ -466,3 +466,33 @@ body {
     font-size: 0.85rem;
     opacity: 0.75;
 }
+/* เอฟเฟกต์อิโมจิเวทมนตร์ลอยขึ้นเมื่อสัมผัส */
+.magic-particle {
+    position: absolute;
+    pointer-events: none;
+    font-size: 1.4rem;
+    z-index: 9999;
+    user-select: none;
+    animation: floatMagic 1s ease-out forwards;
+}
+
+@keyframes floatMagic {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(0.7) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(-25px) scale(1.2) rotate(15deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-55px) scale(0.8) rotate(-15deg);
+    }
+}
+
+/* เพิ่มเอฟเฟกต์เรืองแสงเบาๆ เมื่อเมาส์ชี้ที่ไอคอนและโลโก้ */
+.logo:hover, .sticker-frame:hover {
+    filter: drop-shadow(0 0 8px var(--accent));
+    cursor: pointer;
+}
