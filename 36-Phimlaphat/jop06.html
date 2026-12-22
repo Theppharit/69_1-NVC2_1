@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html lang="th">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PR GREEN LIVING</title>
+
+    <style>
+
+        body {
+
+            margin: 0;
+
+            font-family: Arial, sans-serif;
+
+            background-color: #f5f7f0;
+
+            color: #344638;
+
+        }
+
+        header {
+
+            background-color: #55745c;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 25px;
+
+        }
+
+        nav {
+
+            background-color: #dce8d8;
+
+            text-align: center;
+
+            padding: 15px;
+
+        }
+
+        nav a {
+
+            color: #344638;
+
+            text-decoration: none;
+
+            margin: 15px;
+
+            font-weight: bold;
+
+        }
+
+        section {
+
+            padding: 35px;
+
+            text-align: center;
+
+        }
+
+        .hero {
+
+            background-color: #e7eee2;
+
+            padding: 60px 20px;
+
+        }
+
+        .products {
+
+            display: flex;
+
+            justify-content: center;
+
+            flex-wrap: wrap;
+
+            gap: 20px;
+
+        }
+
+        .product {
+
+            background: white;
+
+            padding: 20px;
+
+            width: 200px;
+
+            border-radius: 12px;
+
+            box-shadow: 0 2px 8px #ccc;
+
+        }
+
+        .product h3 {
+
+            color: #55745c;
+
+        }
+
+        button {
+
+            background-color: #55745c;
+
+            color: white;
+
+            border: none;
+
+            padding: 10px 20px;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+        }
+
+        input, textarea {
+
+            width: 80%;
+
+            max-width: 400px;
+
+            padding: 10px;
+
+            margin: 8px;
+
+        }
+
+        footer {
+
+            background-color: #55745c;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 20px;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>PR GREEN LIVING</h1>
+
+    <p>ธุรกิจเพื่อสิ่งแวดล้อม เพื่อโลกที่ยั่งยืน</p>
+
+</header>
+
+<nav>
+
+    <a href="#home">หน้าแรก</a>
+
+    <a href="#about">เกี่ยวกับเรา</a>
+
+    <a href="#products">สินค้า</a>
+
+    <a href="#purpose">จุดประสงค์</a>
+
+    <a href="#contact">ติดต่อเรา</a>
+
+</nav>
+
+<section class="hero" id="home">
+
+    <h2>เริ่มต้นชีวิตสีเขียวไปด้วยกัน</h2>
+
+    <p>เลือกใช้สินค้ารักษ์โลก ลดขยะ และช่วยดูแลสิ่งแวดล้อม</p>
+
+    <button onclick="location.href='#products'">
+
+        ดูสินค้า
+
+    </button>
+
+</section>
+
+<section id="about">
+
+    <h2>เกี่ยวกับเรา</h2>
+
+    <p>
+
+        PR GREEN LIVING เป็นธุรกิจจำหน่ายสินค้ารักษ์โลก
+
+        ที่ส่งเสริมการใช้ผลิตภัณฑ์ที่สามารถนำกลับมาใช้ซ้ำได้
+
+        เพื่อช่วยลดปริมาณขยะและรักษาสิ่งแวดล้อม
+
+    </p>
+
+</section>
+
+<section id="products">
+
+    <h2>สินค้าของเรา</h2>
+
+    <div class="products">
+
+        <div class="product">
+
+            <h3>ถุงผ้ารักษ์โลก</h3>
+
+            <p>ใช้แทนถุงพลาสติก</p>
+
+            <p>ราคา 89 บาท</p>
+
+        </div>
+
+        <div class="product">
+
+            <h3>แปรงสีฟันไม้ไผ่</h3>
+
+            <p>ผลิตจากวัสดุธรรมชาติ</p>
+
+            <p>ราคา 49 บาท</p>
+
+        </div>
+
+        <div class="product">
+
+            <h3>ขวดน้ำใช้ซ้ำ</h3>
+
+            <p>ใช้ซ้ำได้ ลดขยะพลาสติก</p>
+
+            <p>ราคา 129 บาท</p>
+
+        </div>
+
+        <div class="product">
+
+            <h3>กล่องอาหาร</h3>
+
+            <p>ลดการใช้บรรจุภัณฑ์แบบใช้ครั้งเดียว</p>
+
+            <p>ราคา 159 บาท</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="purpose">
+
+    <h2>จุดประสงค์ของธุรกิจ</h2>
+
+    <p>1. ลดปริมาณขยะพลาสติก</p>
+
+    <p>2. ส่งเสริมการใช้สินค้าที่เป็นมิตรต่อสิ่งแวดล้อม</p>
+
+    <p>3. สร้างจิตสำนึกในการรักษาสิ่งแวดล้อม</p>
+
+</section>
+
+<section id="contact">
+
+    <h2>ติดต่อเรา</h2>
+
+    <form onsubmit="alert('ขอบคุณที่ติดต่อ PR GREEN LIVING'); return false;">
+
+        <input type="text" placeholder="ชื่อของคุณ" required>
+
+        <br>
+
+        <input type="email" placeholder="อีเมล" required>
+
+        <br>
+
+        <textarea placeholder="ข้อความของคุณ" required></textarea>
+
+        <br>
+
+        <button type="submit">ส่งข้อความ</button>
+
+    </form>
+
+</section>
+
+<footer>
+
+    <p>© 2026 PR GREEN LIVING</p>
+
+    <p>ร่วมกันรักษ์โลก เพื่ออนาคตที่ยั่งยืน</p>
+
+</footer>
+
+</body>
+
+</html>
